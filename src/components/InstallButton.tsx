@@ -1,7 +1,8 @@
 import { Check, Download, ExternalLink, Loader2, RotateCcw, X } from "lucide-react";
 import { getBackend } from "../lib/api";
+import { isInstalled } from "../lib/group";
 import { jobFor, useStore } from "../lib/store";
-import type { Source } from "../lib/types";
+import type { Package, Source } from "../lib/types";
 
 interface Props {
   id: string;
@@ -9,10 +10,12 @@ interface Props {
   source: Source;
   /** Kompakte Darstellung für Listen. */
   compact?: boolean;
+  /** Andere Quellen derselben App – werden angeboten, falls die Installation scheitert. */
+  alternatives?: Package[];
 }
 
 /** Installieren-Knopf, der den Zustand in der Warteschlange kennt. */
-export function InstallButton({ id, name, source, compact }: Props) {
+export function InstallButton({ id, name, source, compact, alternatives }: Props) {
   const t = useStore((s) => s.t);
   const jobs = useStore((s) => s.jobs);
   const installed = useStore((s) => s.installed);
@@ -20,7 +23,7 @@ export function InstallButton({ id, name, source, compact }: Props) {
   const toast = useStore((s) => s.toast);
 
   const job = jobFor(jobs, source, id);
-  const isInstalled = installed?.some((p) => p.id.toLowerCase() === id.toLowerCase() && (p.source === source || p.source === null));
+  const installedNow = isInstalled(installed, id, source, name);
 
   const stop = (e: React.MouseEvent) => e.stopPropagation();
 
@@ -57,11 +60,11 @@ export function InstallButton({ id, name, source, compact }: Props) {
     );
   }
 
-  if ((job?.status === "succeeded" && job.action !== "uninstall") || isInstalled) {
+  if ((job?.status === "succeeded" && job.action !== "uninstall") || installedNow) {
     return (
       <button className={`btn btn--secondary ${compact ? "btn--sm" : ""}`}
         onClick={(e) => { stop(e); void open(job?.launchTarget ?? null); }}>
-        {job?.launchTarget || isInstalled ? <ExternalLink size={15} /> : <Check size={15} />}
+        {job?.launchTarget || installedNow ? <ExternalLink size={15} /> : <Check size={15} />}
         {t("action.open")}
       </button>
     );
@@ -69,7 +72,7 @@ export function InstallButton({ id, name, source, compact }: Props) {
 
   return (
     <button className={`btn btn--primary ${compact ? "btn--sm" : ""}`}
-      onClick={(e) => { stop(e); void install({ id, name, source }); }}>
+      onClick={(e) => { stop(e); void install({ id, name, source }, alternatives); }}>
       <Download size={15} /> {t("action.install")}
     </button>
   );

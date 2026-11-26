@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { DetailsDrawer } from "./components/DetailsDrawer";
 import { AdminPrompt, SearchBar, SelectionBar, Sidebar, Toasts } from "./components/Shell";
+import { WhatsNew } from "./components/WhatsNew";
 import { useStore } from "./lib/store";
 import { DiscoverView } from "./views/DiscoverView";
 import { DownloadsView } from "./views/DownloadsView";
@@ -46,6 +47,7 @@ export default function App() {
       </main>
       <SelectionBar />
       <DetailsDrawer />
+      <WhatsNew />
       <AdminPrompt />
       <Toasts />
     </div>

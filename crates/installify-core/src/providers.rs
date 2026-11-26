@@ -10,6 +10,7 @@ use std::time::Duration;
 
 const QUERY_TIMEOUT: Duration = Duration::from_secs(90);
 const SEARCH_COUNT: u32 = 50;
+const API_TIMEOUT: Duration = Duration::from_secs(8);
 
 #[derive(Debug, Clone, Default)]
 pub struct Providers {
@@ -25,6 +26,8 @@ pub struct ProviderInfo {
     pub available: bool,
     /// Installationen brauchen fast immer Adminrechte.
     pub needs_admin: bool,
+    /// Empfohlene, aber fehlende Scoop-Buckets (z. B. "extras").
+    pub missing_buckets: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -83,7 +86,29 @@ impl Providers {
                 source,
                 available: self.is_available(source),
                 needs_admin: source == Source::Chocolatey,
+                missing_buckets: if source == Source::Scoop {
+                    self.missing_buckets()
+                } else {
+                    Vec::new()
+                },
             })
+            .collect()
+    }
+
+    /// Scoop-Verzeichnis, falls Scoop eingerichtet ist.
+    pub fn scoop_root(&self) -> Option<PathBuf> {
+        self.scoop.as_deref().and_then(scoop::root_from_script)
+    }
+
+    fn missing_buckets(&self) -> Vec<String> {
+        let Some(root) = self.scoop_root() else {
+            return Vec::new();
+        };
+        let have = scoop::buckets(&root);
+        scoop::WANTED_BUCKETS
+            .iter()
+            .filter(|w| !have.iter().any(|h| h == *w))
+            .map(|w| w.to_string())
             .collect()
     }
 
@@ -95,11 +120,22 @@ impl Providers {
             }
             Source::Chocolatey => {
                 let p = path_str(&self.choco).ok_or(CoreError::NotAvailable("Chocolatey"))?;
-                choco::parse_search(&query(choco::search_cmd(&p, q, SEARCH_COUNT)).await?.stdout)
+                // Erst die schnelle Web-API, bei Problemen das langsame choco.exe.
+                match exec::run(&choco::api_search_cmd(q, 30), API_TIMEOUT).await {
+                    Ok(o) if o.code == 0 && o.stdout.contains("<feed") => {
+                        choco::parse_api_search(&o.stdout)
+                    }
+                    _ => choco::parse_search(
+                        &query(choco::search_cmd(&p, q, SEARCH_COUNT)).await?.stdout,
+                    ),
+                }
             }
             Source::Scoop => {
-                let p = path_str(&self.scoop).ok_or(CoreError::NotAvailable("Scoop"))?;
-                scoop::parse_search(&query(scoop::search_cmd(&p, q)).await?.stdout)
+                let root = self.scoop_root().ok_or(CoreError::NotAvailable("Scoop"))?;
+                let q = q.to_string();
+                tokio::task::spawn_blocking(move || scoop::local_search(&root, &q, 30))
+                    .await
+                    .map_err(|e| CoreError::Command(e.to_string()))?
             }
         })
     }

@@ -19,6 +19,7 @@ pub struct Environment {
     pub platform: &'static str,
     pub arch: &'static str,
     pub version: String,
+    pub returning_user: bool,
     pub providers: Vec<ProviderInfo>,
 }
 
@@ -29,6 +30,7 @@ pub async fn get_environment(app: AppHandle, state: State<'_, AppState>) -> CmdR
         platform: std::env::consts::OS,
         arch: std::env::consts::ARCH,
         version: app.package_info().version.to_string(),
+        returning_user: state.returning_user,
         providers: state.providers.read().await.info(),
     })
 }

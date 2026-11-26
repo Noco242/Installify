@@ -93,6 +93,9 @@ pub fn parse_search(raw: &str, source: Source) -> Vec<Package> {
             } else {
                 None
             },
+            homepage: None,
+            icon: None,
+            downloads: None,
         })
         .collect()
 }

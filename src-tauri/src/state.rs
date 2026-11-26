@@ -15,12 +15,15 @@ pub struct AppState {
     pub settings: Mutex<Settings>,
     pub settings_path: PathBuf,
     pub elevated: bool,
+    /// Installify lief auf diesem Rechner schon einmal (z. B. eine ältere Version).
+    pub returning_user: bool,
     /// Sprache der Oberfläche, für Benachrichtigungen.
     pub ui_language: Mutex<String>,
 }
 
 impl AppState {
-    pub fn new(settings_path: PathBuf, elevated: bool) -> Self {
+    pub fn new(settings_path: PathBuf, elevated: bool, returning_user: bool) -> Self {
+        let returning_user = returning_user || settings_path.exists();
         Self {
             queue: Mutex::new(JobQueue::new()),
             wake: Notify::new(),
@@ -29,6 +32,7 @@ impl AppState {
             settings: Mutex::new(Settings::load(&settings_path)),
             settings_path,
             elevated,
+            returning_user,
             ui_language: Mutex::new("de".into()),
         }
     }

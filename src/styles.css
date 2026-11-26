@@ -182,6 +182,8 @@ code { font-family: "Cascadia Code", Consolas, monospace; font-size: 12.5px; bac
 .card__title h3, .card__title p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card__title p { font-size: 12.5px; margin-top: 2px; }
 .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.card__foot--busy > .install-btn-group { flex: 1; min-width: 0; }
+.card__foot--busy > .install-btn-group > .btn--progress { flex: 1; min-width: 0; justify-content: center; }
 .card__meta { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; }
 .card__check {
   position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 7px; padding: 0;
@@ -364,3 +366,24 @@ code { font-family: "Cascadia Code", Consolas, monospace; font-size: 12.5px; bac
 }
 .source-option:hover { border-color: var(--border-strong); }
 .source-option.is-active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--bg-elev); }
+
+/* ---------- Was ist neu ---------- */
+.modal--wide { max-width: 560px; }
+.news ul { margin: 8px 0 4px; padding-left: 20px; display: grid; gap: 7px; text-align: left; }
+.news li { line-height: 1.45; }
+.news h4 { margin: 12px 0 0; text-align: left; }
+
+/* ---------- Suchfilter ---------- */
+.filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 16px; }
+.filterbar .chips { margin-bottom: 0; }
+.filterbar__toggles { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-left: auto; }
+.filterbar select { padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); font: inherit; font-size: 13px; }
+.search-pending { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); margin: -8px 0 12px; }
+.hidden-hint { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 13px; color: var(--text-muted); }
+
+/* ---------- Vertrauen ---------- */
+.trust { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 1px 7px 1px 5px; border-radius: 999px; margin-top: 3px; width: fit-content; }
+.trust--recommended { color: var(--success, #16a34a); background: color-mix(in srgb, var(--success, #16a34a) 14%, transparent); }
+.trust--popular { color: #d97706; background: color-mix(in srgb, #d97706 14%, transparent); }
+.more-row { display: flex; justify-content: center; margin-top: 20px; }
+.spinner--sm { width: 14px; height: 14px; border-width: 2px; }

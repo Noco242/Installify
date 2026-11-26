@@ -83,13 +83,120 @@ pub fn action_cmd(scoop: &str, action: Action, id: &str) -> CommandSpec {
     powershell(format!("& {} {verb} {}", ps_quote(scoop), ps_quote(id)))
 }
 
-/// Installiert Scoop selbst mit dem offiziellen Installationsskript.
+/// Buckets, die Installify einrichtet: "main" bringt Scoop mit, in "extras"
+/// liegen die meisten Programme mit Oberfläche (Discord, VLC, Firefox …).
+pub const WANTED_BUCKETS: [&str; 2] = ["main", "extras"];
+
+/// Installiert Scoop selbst mit dem offiziellen Installationsskript und richtet
+/// danach git und den Bucket "extras" ein.
 /// Als Administrator verweigert das Skript ohne `-RunAsAdmin` den Dienst.
 pub fn bootstrap_cmd(elevated: bool) -> CommandSpec {
     let admin = if elevated { " -RunAsAdmin" } else { "" };
     powershell(format!(
-        "$f = Join-Path $env:TEMP 'installify-scoop-setup.ps1'; Invoke-RestMethod -Uri 'https://get.scoop.sh' -OutFile $f; & $f{admin}; Remove-Item $f -ErrorAction SilentlyContinue"
+        "$f = Join-Path $env:TEMP 'installify-scoop-setup.ps1'; Invoke-RestMethod -Uri 'https://get.scoop.sh' -OutFile $f; & $f{admin}; Remove-Item $f -ErrorAction SilentlyContinue; \
+         $root = if ($env:SCOOP) {{ $env:SCOOP }} else {{ Join-Path $env:USERPROFILE 'scoop' }}; $s = Join-Path $root 'shims\\scoop.ps1'; {}",
+        add_buckets_script()
     ))
+}
+
+/// Richtet git und den Bucket "extras" ein. Erwartet den Pfad zu scoop.ps1 in `$s`.
+fn add_buckets_script() -> &'static str {
+    // Die Shims stehen nach einer frischen Installation noch nicht im PATH dieses
+    // Prozesses; "scoop bucket add" braucht aber git.
+    "$env:PATH = (Split-Path $s) + ';' + $env:PATH; \
+     if (-not (Get-Command git -ErrorAction SilentlyContinue)) { & $s install git; if ($LASTEXITCODE) { exit $LASTEXITCODE } }; \
+     & $s bucket add extras"
+}
+
+/// Fügt einer bestehenden Scoop-Installation den Bucket "extras" hinzu.
+pub fn add_buckets_cmd(scoop: &str) -> CommandSpec {
+    powershell(format!(
+        "$s = {}; {}",
+        ps_quote(scoop),
+        add_buckets_script()
+    ))
+}
+
+/// Scoop-Verzeichnis aus dem Pfad zu `shims\scoop.ps1`.
+pub fn root_from_script(script: &Path) -> Option<PathBuf> {
+    Some(script.parent()?.parent()?.to_path_buf())
+}
+
+/// Eingerichtete Buckets (Ordner unter `buckets`), alphabetisch.
+pub fn buckets(root: &Path) -> Vec<String> {
+    let Ok(dir) = std::fs::read_dir(root.join("buckets")) else {
+        return Vec::new();
+    };
+    let mut names: Vec<String> = dir
+        .flatten()
+        .filter(|e| e.path().is_dir())
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .collect();
+    names.sort();
+    names
+}
+
+/// Durchsucht die Manifeste der Buckets direkt auf der Festplatte. Das tut
+/// `scoop search` auch – nur ohne PowerShell und Scoop zu starten
+/// (Millisekunden statt Sekunden).
+pub fn local_search(root: &Path, query: &str, limit: usize) -> Vec<Package> {
+    let q = query.trim().to_lowercase();
+    if q.is_empty() {
+        return Vec::new();
+    }
+    let order = |b: &str| WANTED_BUCKETS.iter().position(|w| *w == b).unwrap_or(9);
+    let mut hits: Vec<(u8, usize, String, PathBuf)> = Vec::new();
+    for bucket in buckets(root) {
+        let base = root.join("buckets").join(&bucket);
+        let dir = if base.join("bucket").is_dir() {
+            base.join("bucket")
+        } else {
+            base
+        };
+        let Ok(entries) = std::fs::read_dir(&dir) else {
+            continue;
+        };
+        for e in entries.flatten() {
+            let path = e.path();
+            if path.extension().and_then(|x| x.to_str()) != Some("json") {
+                continue;
+            }
+            let Some(name) = path.file_stem().and_then(|x| x.to_str()) else {
+                continue;
+            };
+            let lower = name.to_lowercase();
+            let rank = if lower == q {
+                0
+            } else if lower.starts_with(&q) {
+                1
+            } else if lower.contains(&q) {
+                2
+            } else {
+                continue;
+            };
+            hits.push((rank, order(&bucket), format!("{bucket}/{name}"), path));
+        }
+    }
+    hits.sort_by(|a, b| (a.0, a.1, a.2.len(), &a.2).cmp(&(b.0, b.1, b.2.len(), &b.2)));
+    hits.truncate(limit);
+    hits.into_iter()
+        .map(|(_, _, id, path)| {
+            let manifest: Value = std::fs::read_to_string(&path)
+                .ok()
+                .and_then(|t| serde_json::from_str(t.trim_start_matches('\u{feff}')).ok())
+                .unwrap_or(Value::Null);
+            Package {
+                name: id.rsplit('/').next().unwrap_or(&id).to_string(),
+                version: field(&manifest, &["version"]),
+                source: Source::Scoop,
+                matched: None,
+                homepage: field(&manifest, &["homepage"]),
+                icon: None,
+                downloads: None,
+                id,
+            }
+        })
+        .collect()
 }
 
 /// Holt das JSON-Array hinter der Markierung.
@@ -132,6 +239,9 @@ pub fn parse_search(raw: &str) -> Vec<Package> {
                 version: field(v, &["Version"]),
                 source: Source::Scoop,
                 matched: field(v, &["Binaries"]),
+                homepage: None,
+                icon: None,
+                downloads: None,
             })
         })
         .collect()
@@ -247,6 +357,43 @@ mod tests {
                 .unwrap()
                 .contains("-RunAsAdmin")
         );
+    }
+
+    #[test]
+    fn local_search_reads_manifests() {
+        let root = std::env::temp_dir().join(format!("installify-scoop-{}", std::process::id()));
+        let main = root.join("buckets").join("main").join("bucket");
+        let extras = root.join("buckets").join("extras").join("bucket");
+        std::fs::create_dir_all(&main).unwrap();
+        std::fs::create_dir_all(&extras).unwrap();
+        std::fs::write(
+            main.join("discordchatexporter-cli.json"),
+            r#"{"version":"2.48"}"#,
+        )
+        .unwrap();
+        std::fs::write(
+            extras.join("discord.json"),
+            "\u{feff}{\"version\":\"1.0.9270\",\"homepage\":\"https://discord.com\"}",
+        )
+        .unwrap();
+        std::fs::write(extras.join("vlc.json"), "{}").unwrap();
+
+        let r = local_search(&root, "Discord", 10);
+        assert_eq!(r.len(), 2);
+        assert_eq!(r[0].id, "extras/discord", "exakter Treffer zuerst");
+        assert_eq!(r[0].name, "discord");
+        assert_eq!(r[0].version.as_deref(), Some("1.0.9270"));
+        assert_eq!(r[0].homepage.as_deref(), Some("https://discord.com"));
+        assert_eq!(r[1].id, "main/discordchatexporter-cli");
+        assert_eq!(buckets(&root), vec!["extras", "main"]);
+        assert_eq!(local_search(&root, "discord", 1).len(), 1);
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn root_is_two_levels_above_script() {
+        let p = Path::new("/home/u/scoop/shims/scoop.ps1");
+        assert_eq!(root_from_script(p).unwrap(), Path::new("/home/u/scoop"));
     }
 
     #[test]

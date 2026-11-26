@@ -29,7 +29,7 @@ function JobRow({ job }: { job: Job }) {
 
   return (
     <div className={`list-row job job--${job.status}`}>
-      <AppIcon id={job.packageId} name={job.name} size={40} />
+      <AppIcon id={job.packageId} name={job.name} size={40} source={job.source} />
       <div className="list-row__main is-static">
         <strong>{job.name}</strong>
         <span className="muted small">

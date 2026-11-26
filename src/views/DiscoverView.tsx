@@ -2,6 +2,7 @@ import { Box, Briefcase, Code, Gamepad2, Globe, MessageCircle, Music, Palette, S
 import { useMemo } from "react";
 import { PackageCard } from "../components/PackageCard";
 import { CATEGORIES, FEATURED, catalogApp, type CatalogApp } from "../lib/catalog";
+import { useAlternatives } from "../lib/alternatives";
 import { useStore } from "../lib/store";
 import type { AppGroup } from "../lib/group";
 
@@ -12,6 +13,12 @@ const toApp = (a: CatalogApp): AppGroup => ({
   name: a.name,
   options: [{ id: a.id, name: a.name, version: null, source: "winget", matched: null }],
 });
+
+/** Katalog-Karte; ergänzt im Hintergrund Scoop/Chocolatey als weitere Quellen. */
+function CatalogCard({ app, subtitle }: { app: CatalogApp; subtitle: string }) {
+  const group = useAlternatives(useMemo(() => toApp(app), [app]));
+  return <PackageCard app={group} subtitle={subtitle} />;
+}
 
 export function DiscoverView() {
   const t = useStore((s) => s.t);
@@ -30,7 +37,7 @@ export function DiscoverView() {
         <h2 className="section__title">{t("home.featured")}</h2>
         <div className="grid">
           {featured.map((a) => (
-            <PackageCard key={a.id} app={toApp(a)} subtitle={describe(a)} />
+            <CatalogCard key={a.id} app={a} subtitle={describe(a)} />
           ))}
         </div>
       </section>
@@ -44,7 +51,7 @@ export function DiscoverView() {
             </h2>
             <div className="grid">
               {cat.apps.map((a) => (
-                <PackageCard key={a.id} app={toApp(a)} subtitle={describe(a)} />
+                <CatalogCard key={a.id} app={a} subtitle={describe(a)} />
               ))}
             </div>
           </section>

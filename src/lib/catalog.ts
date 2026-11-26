@@ -151,3 +151,12 @@ const byId = new Map(CATEGORIES.flatMap((c) => c.apps).map((a) => [a.id.toLowerC
 export function catalogApp(id: string): CatalogApp | undefined {
   return byId.get(id.toLowerCase());
 }
+
+/** Katalog-Eintrag auch für Varianten wie "Google.Chrome.EXE" oder "Discord.Discord.arm64". */
+export function findCatalogApp(id: string): CatalogApp | undefined {
+  const exact = catalogApp(id);
+  if (exact) return exact;
+  const lower = id.toLowerCase();
+  for (const [key, app] of byId) if (lower.startsWith(`${key}.`)) return app;
+  return undefined;
+}

@@ -37,8 +37,8 @@ export function createMockBackend(opts: { delayMs?: number; stepMs?: number } = 
   const providers: ProviderInfo[] = [
     { source: "winget", available: true, needsAdmin: false },
     { source: "msstore", available: true, needsAdmin: false },
-    { source: "chocolatey", available: false, needsAdmin: true },
-    { source: "scoop", available: false, needsAdmin: false },
+    { source: "chocolatey", available: true, needsAdmin: true },
+    { source: "scoop", available: true, needsAdmin: false, missingBuckets: ["extras"] },
   ];
 
   const pump = () => {
@@ -81,7 +81,7 @@ export function createMockBackend(opts: { delayMs?: number; stepMs?: number } = 
 
   return {
     getEnvironment: () =>
-      wait({ elevated: false, platform: "windows", arch: "x86_64", version: "0.1.0-dev", providers }),
+      wait({ elevated: false, platform: "windows", arch: "x86_64", version: "0.2.0", returningUser: false, providers }),
     refreshProviders: () => wait(undefined),
     search: (query, sources) => {
       const q = query.toLowerCase();

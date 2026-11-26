@@ -42,6 +42,9 @@ export function SettingsView() {
     if (s === "scoop") void enqueue([{ packageId: "scoop", name: "Scoop", source: "scoop", action: "install" }]);
   };
 
+  const setupScoopBuckets = () =>
+    void enqueue([{ packageId: "scoop-buckets", name: "Scoop: extras", source: "scoop", action: "install" }]);
+
   return (
     <div className="view view--narrow">
       <div className="view__header">
@@ -88,7 +91,12 @@ export function SettingsView() {
                   <span className={`badge badge--${s}`}>{t(`source.${s}`)}</span>
                   {p?.needsAdmin && <span className="muted tiny">({t("settings.needsAdmin")})</span>}
                 </label>
-                {available ? (
+                {available && s === "scoop" && (p?.missingBuckets?.length ?? 0) > 0 ? (
+                  <div className="row gap-s">
+                    <span className="muted small">{t("settings.scoopBuckets")}</span>
+                    <button className="btn btn--secondary btn--sm" onClick={() => setupScoopBuckets()}>{t("settings.setup")}</button>
+                  </div>
+                ) : available ? (
                   <CheckCircle2 size={16} className="c-success" />
                 ) : (
                   <div className="row gap-s">

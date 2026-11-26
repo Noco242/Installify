@@ -26,7 +26,7 @@ function Row({ pkg, mode }: { pkg: InstalledPackage; mode: "installed" | "update
 
   return (
     <div className="list-row">
-      <AppIcon id={pkg.id} name={pkg.name} size={40} />
+      <AppIcon id={pkg.id} name={pkg.name} size={40} source={pkg.source} />
       <button className="list-row__main" onClick={() =>
           pkg.source &&
           openDetails({ name: pkg.name, options: [{ id: pkg.id, name: pkg.name, version: pkg.version, source: pkg.source, matched: null }] })

@@ -18,6 +18,8 @@ pub const PROVIDERS_EVENT: &str = "providers-changed";
 pub const CHOCOLATEY_PACKAGE: &str = "Chocolatey.Chocolatey";
 /// Pseudo-Paket, das Scoop selbst einrichtet.
 pub const SCOOP_BOOTSTRAP: &str = "scoop";
+/// Pseudo-Paket, das bei Scoop git und den Bucket "extras" einrichtet.
+pub const SCOOP_BUCKETS: &str = "scoop-buckets";
 
 pub fn emit_jobs(app: &AppHandle) {
     let state = app.state::<AppState>();
@@ -33,6 +35,13 @@ async fn command_for(state: &AppState, job: &Job) -> Result<CommandSpec, String>
         && !providers.is_available(Source::Scoop)
     {
         return Ok(scoop::bootstrap_cmd(state.elevated));
+    }
+    if job.source == Some(Source::Scoop) && job.package_id == SCOOP_BUCKETS {
+        let script = providers
+            .scoop
+            .as_ref()
+            .ok_or_else(|| "Scoop ist nicht installiert".to_string())?;
+        return Ok(scoop::add_buckets_cmd(&script.to_string_lossy()));
     }
     providers
         .action_cmd(job.action, &job.package_id, job.source)
@@ -171,7 +180,9 @@ async fn run_job(app: &AppHandle, job: Job) {
                 {
                     let _ = launch_app(&t).await;
                 }
-                if job.package_id == CHOCOLATEY_PACKAGE || job.package_id == SCOOP_BOOTSTRAP {
+                if [CHOCOLATEY_PACKAGE, SCOOP_BOOTSTRAP, SCOOP_BUCKETS]
+                    .contains(&job.package_id.as_str())
+                {
                     redetect_providers(app).await;
                 }
             }

@@ -5,6 +5,7 @@ import { rememberHomepage } from "../lib/icons";
 import { useStore } from "../lib/store";
 import type { PackageDetails, Source } from "../lib/types";
 import { AppIcon, SourceBadge, Spinner } from "./common";
+import { iconHints } from "../lib/group";
 import { InstallButton } from "./InstallButton";
 
 export function DetailsDrawer() {
@@ -54,7 +55,7 @@ export function DetailsDrawer() {
           <X size={18} />
         </button>
         <header className="drawer__head">
-          <AppIcon id={target.options[0].id} name={name} size={84} />
+          <AppIcon id={target.options[0].id} name={name} size={84} {...iconHints(target.options)} />
           <div>
             <h2>{name}</h2>
             <p className="muted">{details?.publisher ?? pkg.id}</p>
@@ -80,7 +81,7 @@ export function DetailsDrawer() {
           </div>
         )}
         <div className="drawer__actions">
-          <InstallButton id={pkg.id} name={name} source={pkg.source} />
+          <InstallButton id={pkg.id} name={name} source={pkg.source} alternatives={target.options} />
           {details?.homepage && (
             <button className="btn btn--secondary" onClick={() => open(details.homepage!)}>
               <ExternalLink size={15} /> {t("action.website")}

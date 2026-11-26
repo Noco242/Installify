@@ -47,6 +47,15 @@ pub struct Package {
     pub source: Source,
     /// Warum winget das Paket gefunden hat, z. B. `Moniker: firefox`.
     pub matched: Option<String>,
+    /// Website, falls die Quelle sie schon in der Suche liefert (Scoop, Chocolatey).
+    #[serde(default)]
+    pub homepage: Option<String>,
+    /// Icon-URL, falls die Quelle eins kennt (Chocolatey).
+    #[serde(default)]
+    pub icon: Option<String>,
+    /// Downloads insgesamt, falls die Quelle sie kennt (Chocolatey) – Hinweis auf Beliebtheit.
+    #[serde(default)]
+    pub downloads: Option<u64>,
 }
 
 /// Ein installiertes Programm, optional mit verfügbarer neuer Version.

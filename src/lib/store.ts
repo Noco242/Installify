@@ -12,7 +12,9 @@ import {
   type Settings,
   type Source,
   type SourceError,
+  packageKey,
 } from "./types";
+import { isNewer, notesSince } from "./changelog";
 
 export type View = "discover" | "search" | "installed" | "updates" | "downloads" | "settings";
 
@@ -22,6 +24,17 @@ export interface Toast {
   kind: "info" | "success" | "error";
   action?: { label: string; run: () => void };
 }
+
+export interface SearchFilter {
+  /** Nur Apps, die es über diese Quelle gibt. */
+  source: Source | "all";
+  /** Treffer ausblenden, die nur über Stichwörter/Tags passen. */
+  matchingOnly: boolean;
+  hideInstalled: boolean;
+  sort: "relevance" | "name";
+}
+
+export const DEFAULT_FILTER: SearchFilter = { source: "all", matchingOnly: true, hideInstalled: false, sort: "relevance" };
 
 export interface DetailsTarget {
   name: string;
@@ -41,6 +54,12 @@ interface State {
   results: Package[];
   searchErrors: SourceError[];
   searching: boolean;
+  /** Quellen, deren Ergebnisse noch ausstehen. */
+  pendingSources: Source[];
+  searchFilter: SearchFilter;
+  /** Andere Quellen derselben App, je Auftrag (packageKey) – für "anders installieren". */
+  alternatives: Record<string, Package[]>;
+  whatsNewOpen: boolean;
   /** Mehrfachauswahl: App-Schlüssel -> gewählte Quelle (Paket). */
   selection: Record<string, Package>;
 
@@ -58,11 +77,13 @@ interface State {
   init: () => Promise<void>;
   setView: (v: View) => void;
   search: (q: string) => Promise<void>;
+  setSearchFilter: (patch: Partial<SearchFilter>) => void;
+  closeWhatsNew: () => void;
   toggleSelect: (key: string, p: Package) => void;
   setSelected: (key: string, p: Package) => void;
   clearSelection: () => void;
   enqueue: (reqs: JobRequest[]) => Promise<void>;
-  install: (p: { id: string; name: string; source: Source }) => Promise<void>;
+  install: (p: { id: string; name: string; source: Source }, alternatives?: Package[]) => Promise<void>;
   installSelection: () => Promise<void>;
   loadInstalled: (force?: boolean) => Promise<void>;
   loadUpgrades: (force?: boolean) => Promise<void>;
@@ -89,6 +110,10 @@ export const useStore = create<State>((set, get) => ({
   results: [],
   searchErrors: [],
   searching: false,
+  pendingSources: [],
+  searchFilter: DEFAULT_FILTER,
+  alternatives: {},
+  whatsNewOpen: false,
   selection: {},
 
   installed: null,
@@ -115,18 +140,40 @@ export const useStore = create<State>((set, get) => ({
       return;
     }
     const seq = ++searchSeq;
-    set({ searching: true, view: "search" });
+    const providers = get().env?.providers;
+    const sources = get().settings.sources.filter(
+      (s) => !providers || providers.some((p) => p.source === s && p.available),
+    );
+    set({ searching: true, view: "search", results: [], searchErrors: [], pendingSources: sources });
     const b = await getBackend();
-    const sources = get().settings.sources;
-    try {
-      const r = await b.search(query, sources);
-      if (seq !== searchSeq) return;
-      set({ results: rankResults(r.packages, query), searchErrors: r.errors, searching: false });
-    } catch (e) {
-      if (seq !== searchSeq) return;
-      set({ results: [], searchErrors: [], searching: false });
-      get().toast(String(e), "error");
-    }
+    // Jede Quelle einzeln: schnelle Quellen (winget, Scoop) erscheinen sofort,
+    // langsamere (Chocolatey) kommen dazu, sobald sie fertig sind.
+    await Promise.all(
+      sources.map(async (source) => {
+        try {
+          const r = await b.search(query, [source]);
+          if (seq !== searchSeq) return;
+          set((st) => ({
+            results: rankResults([...st.results, ...r.packages], query),
+            searchErrors: [...st.searchErrors, ...r.errors],
+          }));
+        } catch (e) {
+          if (seq !== searchSeq) return;
+          set((st) => ({ searchErrors: [...st.searchErrors, { source, message: String(e) }] }));
+        } finally {
+          if (seq === searchSeq) set((st) => ({ pendingSources: st.pendingSources.filter((x) => x !== source) }));
+        }
+      }),
+    );
+    if (seq === searchSeq) set({ searching: false });
+  },
+
+  setSearchFilter: (patch) => set({ searchFilter: { ...get().searchFilter, ...patch } }),
+
+  closeWhatsNew: () => {
+    set({ whatsNewOpen: false });
+    const { env, settings } = get();
+    if (env && !env.elevated && settings.elevation === "ask" && env.platform === "windows") set({ adminPromptOpen: true });
   },
 
   toggleSelect: (key, p) => {
@@ -147,7 +194,11 @@ export const useStore = create<State>((set, get) => ({
     else if (ids.length > 1) get().toast(t("toast.queuedMany", { count: ids.length }));
   },
 
-  install: (p) => get().enqueue([{ packageId: p.id, name: p.name, source: p.source, action: "install" }]),
+  install: (p, alternatives) => {
+    const others = (alternatives ?? []).filter((o) => o.source !== p.source);
+    if (others.length > 0) set({ alternatives: { ...get().alternatives, [packageKey(p)]: others } });
+    return get().enqueue([{ packageId: p.id, name: p.name, source: p.source, action: "install" }]);
+  },
 
   installSelection: async () => {
     const items = Object.values(get().selection);
@@ -240,7 +291,12 @@ async function initialize() {
     set({ env: fresh });
   }, 1500);
 
-  if (!env.elevated && settings.elevation === "ask" && env.platform === "windows") {
+  // "Was ist neu" nach einem Update; die Admin-Frage kommt danach.
+  const lastSeen = settings.lastSeenVersion ?? null;
+  const showNews = (lastSeen !== null || env.returningUser) && isNewer(env.version, lastSeen) && notesSince(lastSeen, env.version).length > 0;
+  if (lastSeen !== env.version) void get().updateSettings({ lastSeenVersion: env.version });
+  if (showNews) set({ whatsNewOpen: true });
+  else if (!env.elevated && settings.elevation === "ask" && env.platform === "windows") {
     set({ adminPromptOpen: true });
   }
 }
@@ -266,8 +322,18 @@ function onJobSucceeded(job: Job) {
 }
 
 function onJobFailed(job: Job) {
-  const { t, toast, language } = useStore.getState();
+  const { t, toast, language, alternatives, install } = useStore.getState();
   toast(t("jobs.failed", { name: job.name, error: translateError(language, job.error) }), "error");
+  // Gibt es die App auch woanders? Dann direkt anbieten.
+  const alt = job.action === "install" && job.source ? alternatives[packageKey({ source: job.source, id: job.packageId })]?.[0] : undefined;
+  if (alt && job.source) {
+    const vars = { source: t(`source.${job.source}`), alternative: t(`source.${alt.source}`) };
+    const note = job.source === "scoop" ? ` ${t("jobs.alternativeNotPortable", vars)}` : "";
+    toast(t("jobs.alternativeHint", vars) + note, "info", {
+      label: t("jobs.tryAlternative", { source: t(`source.${alt.source}`) }),
+      run: () => void install({ id: alt.id, name: job.name, source: alt.source }),
+    });
+  }
 }
 
 const SOURCE_RANK: Record<Source, number> = { winget: 0, msstore: 1, scoop: 2, chocolatey: 3 };

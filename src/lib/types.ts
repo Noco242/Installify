@@ -11,6 +11,12 @@ export interface Package {
   version: string | null;
   source: Source;
   matched: string | null;
+  /** Website, falls die Quelle sie in der Suche liefert (Scoop, Chocolatey). */
+  homepage?: string | null;
+  /** Icon-URL, falls die Quelle eins kennt (Chocolatey). */
+  icon?: string | null;
+  /** Downloads insgesamt (Chocolatey) – Hinweis auf Beliebtheit. */
+  downloads?: number | null;
 }
 
 export interface InstalledPackage {
@@ -68,6 +74,8 @@ export interface ProviderInfo {
   source: Source;
   available: boolean;
   needsAdmin: boolean;
+  /** Empfohlene, aber fehlende Scoop-Buckets. */
+  missingBuckets?: string[];
 }
 
 export interface Environment {
@@ -75,6 +83,8 @@ export interface Environment {
   platform: string;
   arch: string;
   version: string;
+  /** Installify lief hier schon einmal (z. B. ältere Version). */
+  returningUser: boolean;
   providers: ProviderInfo[];
 }
 
@@ -89,6 +99,8 @@ export interface Settings {
   autoLaunch: boolean;
   notifications: boolean;
   sources: Source[];
+  /** Zuletzt gestartete Version – für "Was ist neu". */
+  lastSeenVersion?: string | null;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -98,6 +110,7 @@ export const DEFAULT_SETTINGS: Settings = {
   autoLaunch: false,
   notifications: true,
   sources: [...ALL_SOURCES],
+  lastSeenVersion: null,
 };
 
 /** Eindeutiger Schlüssel eines Pakets über alle Quellen hinweg. */

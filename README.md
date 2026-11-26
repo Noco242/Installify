@@ -13,7 +13,9 @@ Ein moderner App-Store für Windows. Installify durchsucht **winget**, den **Mic
 - **Installiert**: alle Programme auflisten, öffnen oder deinstallieren
 - **Adminrechte**: Installify fragt beim Start einmal, ob es als Administrator neu starten soll. Danach laufen alle Installationen ohne einzelne UAC-Abfragen. Programme, die du über Installify öffnest, starten trotzdem mit normalen Rechten (über den Explorer).
 - Deutsch und Englisch, helles und dunkles Design
-- Chocolatey und Scoop lassen sich in den Einstellungen mit einem Klick einrichten
+- Chocolatey und Scoop lassen sich in den Einstellungen mit einem Klick einrichten (bei Scoop inklusive Bucket „extras“)
+- **Filter in der Suche** (Quelle, nur passende Namen, Installierte ausblenden) und Hinweise „Empfohlen“/„Beliebt“, damit man die richtige App findet
+- Schlägt eine Installation fehl, bietet Installify eine andere Quelle derselben App an
 
 ## Aufbau
 
@@ -87,6 +89,12 @@ Lokal unter Windows bauen:
 ```powershell
 npm run tauri build
 ```
+
+### Neue Version veröffentlichen
+
+1. Version in `package.json`, `src-tauri/tauri.conf.json` und `src-tauri/Cargo.toml` erhöhen.
+2. Neuerungen oben in `src/lib/changelog.ts` eintragen (Deutsch und Englisch). Nach dem Update zeigt Installify sie beim ersten Start in einem Fenster an.
+3. Tag `vX.Y.Z` pushen. Der neue Installer aktualisiert eine vorhandene Installation einfach.
 
 ## Hinweis zu "install" im Dateinamen
 

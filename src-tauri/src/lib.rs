@@ -8,17 +8,29 @@ use settings::ElevationMode;
 use state::AppState;
 use tauri::Manager;
 
+/// Hat die Oberfläche schon einmal Daten angelegt? Dann lief Installify hier schon
+/// (wichtig für "Was ist neu" nach einem Update). Muss vor dem Fenster geprüft werden.
+fn webview_data_exists() -> bool {
+    std::env::var_os("LOCALAPPDATA").is_some_and(|dir| {
+        std::path::Path::new(&dir)
+            .join("de.noahbeck.installify")
+            .join("EBWebView")
+            .exists()
+    })
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let elevated = elevation::is_elevated();
     let relaunched = std::env::args().any(|a| a == elevation::ELEVATED_FLAG);
+    let returning_user = webview_data_exists();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
         .setup(move |app| {
             let config_dir = app.path().app_config_dir()?;
-            let state = AppState::new(config_dir.join("settings.json"), elevated);
+            let state = AppState::new(config_dir.join("settings.json"), elevated, returning_user);
 
             // "Immer als Administrator": einmal beim Start neu starten.
             let always = state.settings.lock().unwrap().elevation == ElevationMode::Always;

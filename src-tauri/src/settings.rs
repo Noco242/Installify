@@ -26,6 +26,8 @@ pub struct Settings {
     pub notifications: bool,
     /// Quellen, in denen gesucht wird.
     pub sources: Vec<Source>,
+    /// Zuletzt gestartete Version, für das "Was ist neu"-Fenster nach Updates.
+    pub last_seen_version: Option<String>,
 }
 
 impl Default for Settings {
@@ -37,6 +39,7 @@ impl Default for Settings {
             auto_launch: false,
             notifications: true,
             sources: Source::ALL.to_vec(),
+            last_seen_version: None,
         }
     }
 }

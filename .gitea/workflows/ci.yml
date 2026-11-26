@@ -3,6 +3,9 @@
 # - test:    Rust-Kern (fmt, clippy, Tests) und Oberfläche (Typprüfung, Vitest)
 # - build:   Windows-Exe per Cross-Compile (cargo-xwin + NSIS) für x64 und ARM64
 # - release: bei einem Tag "v*" ein Gitea-Release mit Installer und portabler Exe
+#
+# Kein actions/cache und kein setup-node-Cache: Der Cache-Server des Runners ist aus
+# den Job-Containern nicht erreichbar, die Schritte hängen sonst minutenlang.
 
 name: CI
 
@@ -26,20 +29,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
-
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target
-          key: test-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
-          restore-keys: test-${{ runner.os }}-
 
       - name: Rust formatieren prüfen
         run: cargo fmt --all --check
@@ -79,7 +72,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -91,19 +83,8 @@ jobs:
           $SUDO apt-get update
           $SUDO apt-get install -y --no-install-recommends nsis lld llvm clang
 
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            ~/.cargo/bin/cargo-xwin
-            ~/.cache/cargo-xwin
-            target
-          key: build-${{ matrix.target }}-${{ hashFiles('Cargo.lock') }}
-          restore-keys: build-${{ matrix.target }}-
-
       - name: cargo-xwin installieren
-        run: command -v cargo-xwin || cargo install --locked cargo-xwin
+        run: cargo install --locked cargo-xwin
 
       - name: npm-Pakete installieren
         run: npm ci

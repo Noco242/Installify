@@ -16,6 +16,7 @@ Ein moderner App-Store für Windows. Installify durchsucht **winget**, den **Mic
 - Chocolatey und Scoop lassen sich in den Einstellungen mit einem Klick einrichten (bei Scoop inklusive Bucket „extras“)
 - **Filter in der Suche** (Quelle, nur passende Namen, Installierte ausblenden) und Hinweise „Empfohlen“/„Beliebt“, damit man die richtige App findet
 - Schlägt eine Installation fehl, bietet Installify eine andere Quelle derselben App an
+- **Hintergrundmodus**: startet mit Windows als Symbol in der Taskleiste, sucht alle 6 Stunden nach Updates, meldet neue per Benachrichtigung und installiert sie auf Wunsch direkt über das Symbol. Ein zweiter Start öffnet das vorhandene Fenster.
 
 ## Aufbau
 

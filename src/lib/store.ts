@@ -281,6 +281,7 @@ async function initialize() {
     previous = new Map(next.map((j) => [j.id, j.status]));
     set({ jobs: next });
   });
+  await b.onUpgradesChanged((upgrades) => set({ upgrades }));
   await b.onProvidersChanged((providers) => {
     const current = get().env;
     if (current) set({ env: { ...current, providers } });

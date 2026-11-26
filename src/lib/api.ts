@@ -33,8 +33,12 @@ export interface Backend {
   setUiLanguage(language: string): Promise<void>;
   relaunchElevated(): Promise<boolean>;
   openUrl(url: string): Promise<void>;
+  /** Öffnet ein winget-Installationsprotokoll. */
+  openLog(path: string): Promise<void>;
   onJobsChanged(cb: (jobs: Job[]) => void): Promise<() => void>;
   onProvidersChanged(cb: (providers: ProviderInfo[]) => void): Promise<() => void>;
+  /** Die Hintergrund-Prüfung hat neue Update-Infos. */
+  onUpgradesChanged(cb: (upgrades: InstalledPackage[]) => void): Promise<() => void>;
 }
 
 export const isTauri = () => typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -62,8 +66,10 @@ async function createTauriBackend(): Promise<Backend> {
     setUiLanguage: (language) => invoke("set_ui_language", { language }),
     relaunchElevated: () => invoke("relaunch_elevated"),
     openUrl: (url) => openUrl(url),
+    openLog: (path) => invoke("open_log", { path }),
     onJobsChanged: (cb) => listen<Job[]>("jobs-changed", (e) => cb(e.payload)),
     onProvidersChanged: (cb) => listen<ProviderInfo[]>("providers-changed", (e) => cb(e.payload)),
+    onUpgradesChanged: (cb) => listen<InstalledPackage[]>("upgrades-changed", (e) => cb(e.payload)),
   };
 }
 

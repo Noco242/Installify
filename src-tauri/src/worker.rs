@@ -56,8 +56,15 @@ fn error_message(job: &Job, code: i32, tail: &[String], elevated: bool) -> Strin
         return "code:admin_required".into();
     }
     let uses_winget = matches!(job.source, None | Some(Source::Winget | Source::Msstore));
-    if uses_winget && let Some(key) = winget::describe_exit_code(code) {
-        return format!("code:{key}");
+    if uses_winget
+        && let Some(key) =
+            winget::describe_exit_code(code).or_else(|| winget::classify_failure(&text))
+    {
+        // Zweite Zeile: Protokoll, das die Oberfläche öffnen kann.
+        return match winget::log_path(&text) {
+            Some(log) => format!("code:{key}\nlog:{log}"),
+            None => format!("code:{key}"),
+        };
     }
     let last = winget::summarize_error(&text).unwrap_or_default();
     format!("{last} (Exit-Code 0x{:08X})", code as u32)

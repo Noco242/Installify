@@ -264,8 +264,43 @@ pub fn describe_exit_code(code: i32) -> Option<&'static str> {
         0x8A15_0111 => Some("in_use"),
         0x8A15_010C => Some("cancelled"),
         0x8A15_0007 => Some("cancelled"),
+        0x8A15_0006 => Some("installer_failed"),
+        0x8A15_0102 => Some("install_in_progress"),
+        0x8A15_0105 => Some("disk_full"),
+        0x8A15_0107 => Some("no_network"),
+        0x8A15_010F => Some("blocked_by_policy"),
+        0x8A15_0113 => Some("system_not_supported"),
         _ => None,
     }
+}
+
+/// Fehlerart aus dem Ausgabetext, wenn der Exit-Code nichts Bekanntes ist.
+pub fn classify_failure(raw: &str) -> Option<&'static str> {
+    let lower = raw.to_lowercase();
+    if lower.contains("technolog") {
+        // "...die Installationstechnologie unterscheidet sich..." /
+        // "...installer technology is different..."
+        return Some("technology_mismatch");
+    }
+    if log_path(raw).is_some()
+        || lower.contains("installer failed")
+        || lower.contains("installationsprogramm ist mit")
+        || lower.contains("fehlercode des installationsprogramms")
+    {
+        return Some("installer_failed");
+    }
+    None
+}
+
+/// Pfad zum Installationsprotokoll, das winget bei Fehlern nennt.
+pub fn log_path(raw: &str) -> Option<String> {
+    visible_lines(raw).into_iter().rev().find_map(|l| {
+        if !l.contains("DiagOutputDir") {
+            return None;
+        }
+        let start = l.find(":\\")?.checked_sub(1)?;
+        Some(l[start..].trim().to_string())
+    })
 }
 
 /// Exit-Codes, nach denen trotzdem alles in Ordnung ist.
@@ -281,12 +316,34 @@ pub fn summarize_error(raw: &str) -> Option<String> {
     visible_lines(raw)
         .into_iter()
         .map(|l| l.trim().to_string())
-        .rfind(|l| !crate::text::is_noise(l))
+        .rfind(|l| !crate::text::is_noise(l) && !l.contains("DiagOutputDir"))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn explains_installer_failures() {
+        let log = r"C:\Users\x\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir\ArtCraft.WordCraft.log";
+        let raw = format!(
+            "Installer failed with exit code: 1603\nDas Installationsprotokoll ist verfügbar unter: {log}\n"
+        );
+        let raw = raw.as_str();
+        assert_eq!(classify_failure(raw), Some("installer_failed"));
+        assert_eq!(log_path(raw).as_deref(), Some(log));
+        assert_eq!(
+            summarize_error(raw).as_deref(),
+            Some("Installer failed with exit code: 1603")
+        );
+    }
+
+    #[test]
+    fn detects_technology_mismatch() {
+        let raw = "Es wurde eine neuere Version gefunden, die Installationstechnologie unterscheidet sich jedoch von der aktuellen installierten Version.";
+        assert_eq!(classify_failure(raw), Some("technology_mismatch"));
+        assert_eq!(classify_failure("Alles gut"), None);
+    }
 
     #[test]
     fn install_args_are_silent_and_exact() {

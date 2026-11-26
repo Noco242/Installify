@@ -1,7 +1,7 @@
-import { CheckCircle2, Clock, Download, ExternalLink, RotateCcw, Trash2, X, XCircle, Ban } from "lucide-react";
+import { Ban, CheckCircle2, Clock, Download, ExternalLink, FileText, Globe, RefreshCw, RotateCcw, Trash2, X, XCircle } from "lucide-react";
 import { AppIcon, EmptyState, ProgressBar, SourceBadge } from "../components/common";
 import { getBackend } from "../lib/api";
-import { translateError } from "../lib/i18n";
+import { parseError, translateError, type TranslationKey } from "../lib/i18n";
 import { useStore } from "../lib/store";
 import type { Job } from "../lib/types";
 
@@ -26,6 +26,24 @@ function JobRow({ job }: { job: Job }) {
   const b = () => getBackend();
   const active = job.status === "queued" || job.status === "running";
   const actionLabel = t(`action.${job.action}`);
+  const enqueue = useStore((s) => s.enqueue);
+  const toast = useStore((s) => s.toast);
+  const error = parseError(job.error);
+  const hintKey =
+    error.code === "installer_failed" || error.code === "technology_mismatch"
+      ? (`jobs.hint.${error.code}` as TranslationKey)
+      : null;
+  const reinstall = () =>
+    void enqueue([
+      { packageId: job.packageId, name: job.name, source: job.source, action: "uninstall" },
+      { packageId: job.packageId, name: job.name, source: job.source, action: "install" },
+    ]);
+  const website = async () => {
+    const backend = await b();
+    const d = job.source ? await backend.packageDetails(job.packageId, job.source).catch(() => null) : null;
+    if (d?.homepage) await backend.openUrl(d.homepage);
+    else toast(t("details.noDescription"), "error");
+  };
 
   return (
     <div className={`list-row job job--${job.status}`}>
@@ -39,6 +57,7 @@ function JobRow({ job }: { job: Job }) {
         {job.status === "running" && <ProgressBar value={job.progress} />}
         {job.status === "running" && job.message && <span className="muted tiny ellipsis">{job.message}</span>}
         {job.status === "failed" && <span className="c-danger small">{translateError(language, job.error)}</span>}
+        {job.status === "failed" && hintKey && <span className="muted small">{t(hintKey)}</span>}
       </div>
       <StatusIcon job={job} />
       <SourceBadge source={job.source} />
@@ -46,6 +65,21 @@ function JobRow({ job }: { job: Job }) {
         {active && (
           <button className="btn btn--ghost btn--sm" onClick={() => void b().then((x) => x.cancelJob(job.id))}>
             <X size={14} /> {t("action.cancel")}
+          </button>
+        )}
+        {job.status === "failed" && error.code === "technology_mismatch" && (
+          <button className="btn btn--primary btn--sm" onClick={reinstall}>
+            <RefreshCw size={14} /> {t("jobs.reinstall")}
+          </button>
+        )}
+        {job.status === "failed" && error.code === "installer_failed" && job.source && (
+          <button className="btn btn--ghost btn--sm" onClick={() => void website()}>
+            <Globe size={14} /> {t("action.website")}
+          </button>
+        )}
+        {job.status === "failed" && error.log && (
+          <button className="btn btn--ghost btn--sm" onClick={() => void b().then((x) => x.openLog(error.log!))}>
+            <FileText size={14} /> {t("jobs.openLog")}
           </button>
         )}
         {(job.status === "failed" || job.status === "cancelled") && (

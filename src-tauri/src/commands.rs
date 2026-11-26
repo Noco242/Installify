@@ -1,5 +1,6 @@
 //! Befehle, die die Oberfläche aufrufen kann.
 
+use crate::background;
 use crate::elevation;
 use crate::settings::Settings;
 use crate::state::AppState;
@@ -78,8 +79,13 @@ pub async fn list_installed(state: State<'_, AppState>) -> CmdResult<Vec<Install
 }
 
 #[tauri::command]
-pub async fn list_upgrades(state: State<'_, AppState>) -> CmdResult<Vec<InstalledPackage>> {
-    Ok(state.providers.read().await.installed(true).await)
+pub async fn list_upgrades(
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> CmdResult<Vec<InstalledPackage>> {
+    let list = state.providers.read().await.installed(true).await;
+    background::set_upgrades(&app, list.clone());
+    Ok(list)
 }
 
 #[tauri::command]
@@ -139,17 +145,41 @@ pub fn get_settings(state: State<'_, AppState>) -> Settings {
 }
 
 #[tauri::command]
-pub fn save_settings(settings: Settings, state: State<'_, AppState>) -> CmdResult<()> {
+pub fn save_settings(
+    settings: Settings,
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> CmdResult<()> {
     settings
         .save(&state.settings_path)
         .map_err(|e| e.to_string())?;
+    background::sync_autostart(&app, settings.background_mode);
     *state.settings.lock().unwrap() = settings;
     Ok(())
 }
 
 #[tauri::command]
-pub fn set_ui_language(language: String, state: State<'_, AppState>) {
+pub fn set_ui_language(language: String, app: AppHandle, state: State<'_, AppState>) {
     *state.ui_language.lock().unwrap() = language;
+    // Tray-Menü in der neuen Sprache.
+    let current = state.upgrades.lock().unwrap().clone();
+    background::set_upgrades(&app, current);
+}
+
+/// Öffnet ein Installationsprotokoll von winget. Nur Dateien aus dessen
+/// Diagnoseordner, damit die Oberfläche keine beliebigen Dateien öffnen kann.
+#[tauri::command]
+pub fn open_log(path: String) -> CmdResult<()> {
+    let p = std::path::Path::new(&path);
+    let allowed = path
+        .contains(r"\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir\")
+        && p.extension().is_some_and(|e| e.eq_ignore_ascii_case("log"))
+        && !path.contains("..")
+        && p.is_file();
+    if !allowed {
+        return Err("log_not_allowed".into());
+    }
+    tauri_plugin_opener::open_path(p, None::<&str>).map_err(|e| e.to_string())
 }
 
 /// Startet Installify als Administrator neu und beendet diese Instanz.

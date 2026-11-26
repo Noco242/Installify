@@ -168,5 +168,7 @@ export function createMockBackend(opts: { delayMs?: number; stepMs?: number } = 
       return () => jobListeners.delete(cb);
     },
     onProvidersChanged: async () => () => {},
+    onUpgradesChanged: async () => () => {},
+    openLog: async () => {},
   };
 }

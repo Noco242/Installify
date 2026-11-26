@@ -19,6 +19,8 @@ export const CHANGELOG: ReleaseNotes[] = [
       "Schlägt eine Installation fehl, bietet Installify eine andere Quelle an.",
       "Scoop: Der Bucket „extras“ lässt sich in den Einstellungen mit einem Klick einrichten.",
       "Die Fortschrittsanzeige auf den Karten überdeckt nichts mehr.",
+      "Hintergrundmodus: Installify startet mit Windows, sitzt als Symbol in der Taskleiste, sucht regelmäßig nach Updates und meldet sich. Updates lassen sich direkt über das Symbol installieren.",
+      "Verständlichere Fehler bei Updates, mit Knöpfen für Protokoll, Website oder „Neu installieren“.",
     ],
     en: [
       "Much faster search: results appear per source as soon as they arrive. Scoop now searches in milliseconds, Chocolatey via its web API.",
@@ -29,6 +31,8 @@ export const CHANGELOG: ReleaseNotes[] = [
       "If an install fails, Installify offers another source.",
       "Scoop: set up the “extras” bucket with one click in settings.",
       "The progress indicator on cards no longer covers anything.",
+      "Background mode: Installify starts with Windows, lives in the taskbar, checks for updates regularly and lets you know. Install them right from the icon.",
+      "Clearer update errors, with buttons for the log, the website or “Reinstall”.",
     ],
   },
 ];

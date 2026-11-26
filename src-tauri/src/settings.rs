@@ -26,6 +26,10 @@ pub struct Settings {
     pub notifications: bool,
     /// Quellen, in denen gesucht wird.
     pub sources: Vec<Source>,
+    /// Mit Windows im Hintergrund starten; Schließen des Fensters beendet nicht.
+    pub background_mode: bool,
+    /// Regelmäßig nach Updates suchen und Bescheid geben.
+    pub update_check: bool,
     /// Zuletzt gestartete Version, für das "Was ist neu"-Fenster nach Updates.
     pub last_seen_version: Option<String>,
 }
@@ -39,6 +43,8 @@ impl Default for Settings {
             auto_launch: false,
             notifications: true,
             sources: Source::ALL.to_vec(),
+            background_mode: true,
+            update_check: true,
             last_seen_version: None,
         }
     }

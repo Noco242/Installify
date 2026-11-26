@@ -3,6 +3,30 @@
 
 /// Kommandozeilenschalter, mit dem sich die neu gestartete Instanz erkennt.
 pub const ELEVATED_FLAG: &str = "--elevated";
+/// Die neue Instanz wartet, bis die alte beendet ist (sonst hielte die
+/// Einzelinstanz-Sperre sie für ein zweites Installify und beendete sie).
+pub const WAIT_PID_PREFIX: &str = "--wait-pid=";
+
+/// Wartet höchstens `timeout`, bis der Prozess `pid` beendet ist.
+#[cfg(windows)]
+pub fn wait_for_exit(pid: u32, timeout: std::time::Duration) {
+    use windows_sys::Win32::Foundation::CloseHandle;
+    use windows_sys::Win32::System::Threading::{
+        OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject,
+    };
+    // SAFETY: Handle wird nur bei Erfolg benutzt und wieder geschlossen.
+    unsafe {
+        let handle = OpenProcess(PROCESS_SYNCHRONIZE, 0, pid);
+        if handle.is_null() {
+            return;
+        }
+        WaitForSingleObject(handle, timeout.as_millis() as u32);
+        CloseHandle(handle);
+    }
+}
+
+#[cfg(not(windows))]
+pub fn wait_for_exit(_pid: u32, _timeout: std::time::Duration) {}
 
 #[cfg(windows)]
 pub fn is_elevated() -> bool {
@@ -54,7 +78,8 @@ pub fn relaunch_elevated() -> bool {
     };
     let verb = wide("runas".as_ref());
     let file = wide(exe.as_os_str());
-    let params = wide(ELEVATED_FLAG.as_ref());
+    let params = format!("{ELEVATED_FLAG} {WAIT_PID_PREFIX}{}", std::process::id());
+    let params = wide(params.as_ref());
     // SAFETY: Alle Zeichenketten sind nullterminiert und leben bis nach dem Aufruf.
     let result = unsafe {
         ShellExecuteW(

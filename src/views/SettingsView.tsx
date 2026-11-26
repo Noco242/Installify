@@ -119,6 +119,15 @@ export function SettingsView() {
           {t("settings.autoLaunch")}
         </label>
         <label className="checkbox">
+          <input type="checkbox" checked={settings.backgroundMode} onChange={(e) => void update({ backgroundMode: e.target.checked })} />
+          {t("settings.backgroundMode")}
+        </label>
+        <p className="muted small setting-hint">{t("settings.backgroundModeHint")}</p>
+        <label className="checkbox">
+          <input type="checkbox" checked={settings.updateCheck} onChange={(e) => void update({ updateCheck: e.target.checked })} />
+          {t("settings.updateCheck")}
+        </label>
+        <label className="checkbox">
           <input type="checkbox" checked={settings.notifications} onChange={(e) => void update({ notifications: e.target.checked })} />
           {t("settings.notifications")}
         </label>

@@ -99,6 +99,10 @@ export interface Settings {
   autoLaunch: boolean;
   notifications: boolean;
   sources: Source[];
+  /** Mit Windows im Hintergrund starten; Schließen versteckt nur das Fenster. */
+  backgroundMode: boolean;
+  /** Regelmäßig nach Updates suchen und Bescheid geben. */
+  updateCheck: boolean;
   /** Zuletzt gestartete Version – für "Was ist neu". */
   lastSeenVersion?: string | null;
 }
@@ -110,6 +114,8 @@ export const DEFAULT_SETTINGS: Settings = {
   autoLaunch: false,
   notifications: true,
   sources: [...ALL_SOURCES],
+  backgroundMode: true,
+  updateCheck: true,
   lastSeenVersion: null,
 };
 

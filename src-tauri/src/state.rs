@@ -1,6 +1,8 @@
 use crate::settings::Settings;
+use appcore::InstalledPackage;
 use appcore::providers::Providers;
 use appcore::queue::JobQueue;
+use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::Mutex;
 use tokio::sync::{Notify, RwLock, oneshot};
@@ -17,6 +19,10 @@ pub struct AppState {
     pub elevated: bool,
     /// Installify lief auf diesem Rechner schon einmal (z. B. eine ältere Version).
     pub returning_user: bool,
+    /// Zuletzt gefundene Updates (für das Tray-Menü).
+    pub upgrades: Mutex<Vec<InstalledPackage>>,
+    /// Bereits gemeldete Updates, damit jede Version nur einmal benachrichtigt.
+    pub notified_updates: Mutex<HashSet<String>>,
     /// Sprache der Oberfläche, für Benachrichtigungen.
     pub ui_language: Mutex<String>,
 }
@@ -33,6 +39,8 @@ impl AppState {
             settings_path,
             elevated,
             returning_user,
+            upgrades: Mutex::new(Vec::new()),
+            notified_updates: Mutex::new(HashSet::new()),
             ui_language: Mutex::new("de".into()),
         }
     }

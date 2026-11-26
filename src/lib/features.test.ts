@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { pickAlternatives } from "./alternatives";
 import { compareVersions, isNewer, notesSince } from "./changelog";
 import { groupPackages, isInstalled, rankApps, trustOf, type AppGroup } from "./group";
+import { parseError, translateError } from "./i18n";
 import { iconCandidates } from "./icons";
 import { DEFAULT_FILTER } from "./store";
 import type { InstalledPackage, Package, Source } from "./types";
@@ -119,6 +120,21 @@ describe("Icons", () => {
   it("rät nicht bei IDs ohne Quelle und ignoriert unsichere Icons", () => {
     expect(iconCandidates("ARP\\User\\Arm64\\Discord")).toEqual([]);
     expect(iconCandidates("tool", { icon: "http://insecure/x.png" })).toEqual([]);
+  });
+});
+
+describe("Fehler", () => {
+  it("liest Code und Protokoll", () => {
+    const log = String.raw`C:\x\DiagOutputDir\a.log`;
+    const e = parseError(`code:installer_failed\nlog:${log}`);
+    expect(e.code).toBe("installer_failed");
+    expect(e.log).toBe(log);
+    expect(translateError("de", `code:installer_failed\nlog:${log}`)).toBe("Das Installationsprogramm des Herstellers ist fehlgeschlagen.");
+  });
+
+  it("lässt freie Texte durch", () => {
+    expect(parseError("Irgendwas (Exit-Code 0x1)")).toEqual({ code: null, text: "Irgendwas (Exit-Code 0x1)", log: null });
+    expect(translateError("en", "code:unbekannt")).toBe("code:unbekannt");
   });
 });
 

@@ -39,6 +39,20 @@ const de = {
   "settings.scoopBuckets": "Bucket „extras“ fehlt – dort liegen die meisten Programme (Discord, VLC, Firefox …).",
   "whatsNew.title": "Neu in Installify {version}",
   "whatsNew.ok": "Alles klar",
+  "settings.backgroundMode": "Mit Windows starten und im Hintergrund laufen",
+  "settings.backgroundModeHint": "Installify sitzt dann als Symbol in der Taskleiste. Schließen versteckt nur das Fenster, Beenden geht über das Symbol.",
+  "settings.updateCheck": "Regelmäßig nach Updates suchen und Bescheid geben",
+  "error.installer_failed": "Das Installationsprogramm des Herstellers ist fehlgeschlagen.",
+  "error.technology_mismatch": "Die neue Version wird anders installiert als die vorhandene. winget kann sie deshalb nicht einfach aktualisieren.",
+  "error.install_in_progress": "Gerade läuft schon eine andere Installation. Versuch es gleich noch einmal.",
+  "error.disk_full": "Auf dem Laufwerk ist nicht genug Platz.",
+  "error.no_network": "Keine Internetverbindung.",
+  "error.blocked_by_policy": "Eine Richtlinie auf diesem PC verhindert die Installation.",
+  "error.system_not_supported": "Diese Version läuft auf diesem System nicht.",
+  "jobs.hint.installer_failed": "Oft hilft es, die App zu schließen und es noch einmal zu versuchen. Klappt es nicht, aktualisiere sie selbst – in der App oder über ihre Website.",
+  "jobs.hint.technology_mismatch": "Lösung: App deinstallieren und neu installieren. Einstellungen bleiben meist erhalten.",
+  "jobs.openLog": "Protokoll",
+  "jobs.reinstall": "Neu installieren",
 
   "home.title": "Entdecken",
   "home.subtitle": "Tausende Apps aus winget, Microsoft Store, Chocolatey und Scoop – mit einem Klick installiert.",
@@ -206,6 +220,20 @@ const en: Record<TranslationKey, string> = {
   "settings.scoopBuckets": "The “extras” bucket is missing – most desktop apps (Discord, VLC, Firefox …) live there.",
   "whatsNew.title": "New in Installify {version}",
   "whatsNew.ok": "Got it",
+  "settings.backgroundMode": "Start with Windows and run in the background",
+  "settings.backgroundModeHint": "Installify then lives as an icon in the taskbar. Closing only hides the window; quit from the icon.",
+  "settings.updateCheck": "Check for updates regularly and let me know",
+  "error.installer_failed": "The vendor's installer failed.",
+  "error.technology_mismatch": "The new version installs differently than the current one, so winget can't simply update it.",
+  "error.install_in_progress": "Another installation is already running. Try again in a moment.",
+  "error.disk_full": "Not enough disk space.",
+  "error.no_network": "No internet connection.",
+  "error.blocked_by_policy": "A policy on this PC blocks the installation.",
+  "error.system_not_supported": "This version doesn't run on this system.",
+  "jobs.hint.installer_failed": "Closing the app and trying again often helps. Otherwise update it yourself – inside the app or from its website.",
+  "jobs.hint.technology_mismatch": "Fix: uninstall and reinstall the app. Settings are usually kept.",
+  "jobs.openLog": "Log",
+  "jobs.reinstall": "Reinstall",
 
   "home.title": "Discover",
   "home.subtitle": "Thousands of apps from winget, Microsoft Store, Chocolatey and Scoop – installed with one click.",
@@ -349,11 +377,20 @@ export function translate(lang: Language, key: TranslationKey, vars?: Record<str
 }
 
 /** Wandelt einen Fehler aus dem Backend (`code:<schlüssel>` oder Klartext) in Text um. */
+/** Fehler aus dem Backend: erste Zeile `code:<schlüssel>` oder Text, optional `log:<pfad>`. */
+export function parseError(error: string | null): { code: string | null; text: string; log: string | null } {
+  const lines = (error ?? "").split("\n");
+  const log = lines.find((l) => l.startsWith("log:"))?.slice(4) ?? null;
+  const first = lines[0] ?? "";
+  return { code: first.startsWith("code:") ? first.slice(5) : null, text: first, log };
+}
+
 export function translateError(lang: Language, error: string | null): string {
   if (!error) return translate(lang, "error.generic");
-  if (error.startsWith("code:")) {
-    const key = `error.${error.slice(5)}` as TranslationKey;
+  const { code, text } = parseError(error);
+  if (code) {
+    const key = `error.${code}` as TranslationKey;
     if (key in dictionaries[lang]) return translate(lang, key);
   }
-  return error;
+  return text;
 }

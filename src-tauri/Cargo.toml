@@ -1,0 +1,27 @@
+[package]
+name = "installify"
+version = "0.1.0"
+description = "Moderner App-Store für winget, Microsoft Store, Chocolatey und Scoop"
+authors = ["Noah Beck"]
+license = "MIT"
+edition = "2024"
+
+[lib]
+# Bewusst ohne "install" im Namen, siehe crates/installify-core/Cargo.toml.
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+installify-core = { path = "../crates/installify-core" }
+tauri-plugin-notification = "2.8.1"
+tokio = { version = "1.54.1", features = ["sync", "time", "macros"] }
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }

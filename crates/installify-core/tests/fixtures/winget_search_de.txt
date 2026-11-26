@@ -1,0 +1,340 @@
+﻿Name                                            ID                                           Version         Übereinstimmung        Quelle
+-------------------------------------------------------------------------------------------------------------------------------------------
+Mozilla Firefox (en-US)                         Mozilla.Firefox                              160.0.1         Moniker: firefox       winget
+Mozilla Firefox (MSIX)                          Mozilla.Firefox.MSIX                         161.0           Moniker: firefox       winget
+Mozilla Firefox (ach)                           Mozilla.Firefox.ach                          160.0.1         Moniker: firefox       winget
+Mozilla Firefox (af)                            Mozilla.Firefox.af                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (an)                            Mozilla.Firefox.an                           161.0           Moniker: firefox       winget
+Mozilla Firefox (ar)                            Mozilla.Firefox.ar                           161.0           Moniker: firefox       winget
+Mozilla Firefox (ast)                           Mozilla.Firefox.ast                          161.0           Moniker: firefox       winget
+Mozilla Firefox (az)                            Mozilla.Firefox.az                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (be)                            Mozilla.Firefox.be                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (bg)                            Mozilla.Firefox.bg                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (bn)                            Mozilla.Firefox.bn                           161.0           Moniker: firefox       winget
+Mozilla Firefox (br)                            Mozilla.Firefox.br                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (bs)                            Mozilla.Firefox.bs                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ca-valencia)                   Mozilla.Firefox.ca-valencia                  160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ca)                            Mozilla.Firefox.ca                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (cak)                           Mozilla.Firefox.cak                          160.0.1         Moniker: firefox       winget
+Mozilla Firefox (cs)                            Mozilla.Firefox.cs                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (cy)                            Mozilla.Firefox.cy                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (da)                            Mozilla.Firefox.da                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (de)                            Mozilla.Firefox.de                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (dsb)                           Mozilla.Firefox.dsb                          160.0           Moniker: firefox       winget
+Mozilla Firefox (el)                            Mozilla.Firefox.el                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (en-CA)                         Mozilla.Firefox.en-CA                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (en-GB)                         Mozilla.Firefox.en-GB                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (eo)                            Mozilla.Firefox.eo                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (es-AR)                         Mozilla.Firefox.es-AR                        161.0           Moniker: firefox       winget
+Mozilla Firefox (es-CL)                         Mozilla.Firefox.es-CL                        161.0           Moniker: firefox       winget
+Mozilla Firefox (es-ES)                         Mozilla.Firefox.es-ES                        161.0           Moniker: firefox       winget
+Mozilla Firefox (es-MX)                         Mozilla.Firefox.es-MX                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (et)                            Mozilla.Firefox.et                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (eu)                            Mozilla.Firefox.eu                           161.0           Moniker: firefox       winget
+Mozilla Firefox (fa)                            Mozilla.Firefox.fa                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ff)                            Mozilla.Firefox.ff                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (fi)                            Mozilla.Firefox.fi                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (fr)                            Mozilla.Firefox.fr                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (fur)                           Mozilla.Firefox.fur                          160.0.1         Moniker: firefox       winget
+Mozilla Firefox (fy-NL)                         Mozilla.Firefox.fy-NL                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ga-IE)                         Mozilla.Firefox.ga-IE                        161.0           Moniker: firefox       winget
+Mozilla Firefox (gd)                            Mozilla.Firefox.gd                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (gl)                            Mozilla.Firefox.gl                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (gn)                            Mozilla.Firefox.gn                           161.0           Moniker: firefox       winget
+Mozilla Firefox (gu-IN)                         Mozilla.Firefox.gu-IN                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (he)                            Mozilla.Firefox.he                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (hi-IN)                         Mozilla.Firefox.hi-IN                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (hr)                            Mozilla.Firefox.hr                           161.0           Moniker: firefox       winget
+Mozilla Firefox (hsb)                           Mozilla.Firefox.hsb                          160.0.1         Moniker: firefox       winget
+Mozilla Firefox (hu)                            Mozilla.Firefox.hu                           161.0           Moniker: firefox       winget
+Mozilla Firefox (hy-AM)                         Mozilla.Firefox.hy-AM                        161.0           Moniker: firefox       winget
+Mozilla Firefox (ia)                            Mozilla.Firefox.ia                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (id)                            Mozilla.Firefox.id                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (is)                            Mozilla.Firefox.is                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (it)                            Mozilla.Firefox.it                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ja)                            Mozilla.Firefox.ja                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ka)                            Mozilla.Firefox.ka                           161.0           Moniker: firefox       winget
+Mozilla Firefox (kab)                           Mozilla.Firefox.kab                          160.0.1         Moniker: firefox       winget
+Mozilla Firefox (kk)                            Mozilla.Firefox.kk                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (km)                            Mozilla.Firefox.km                           161.0           Moniker: firefox       winget
+Mozilla Firefox (kn)                            Mozilla.Firefox.kn                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ko)                            Mozilla.Firefox.ko                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (lij)                           Mozilla.Firefox.lij                          160.0.1         Moniker: firefox       winget
+Mozilla Firefox (lt)                            Mozilla.Firefox.lt                           161.0           Moniker: firefox       winget
+Mozilla Firefox (lv)                            Mozilla.Firefox.lv                           161.0           Moniker: firefox       winget
+Mozilla Firefox (mk)                            Mozilla.Firefox.mk                           161.0           Moniker: firefox       winget
+Mozilla Firefox (mr)                            Mozilla.Firefox.mr                           161.0           Moniker: firefox       winget
+Mozilla Firefox (ms)                            Mozilla.Firefox.ms                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (my)                            Mozilla.Firefox.my                           161.0           Moniker: firefox       winget
+Mozilla Firefox (nb-NO)                         Mozilla.Firefox.nb-NO                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ne-NP)                         Mozilla.Firefox.ne-NP                        161.0           Moniker: firefox       winget
+Mozilla Firefox (nl)                            Mozilla.Firefox.nl                           161.0           Moniker: firefox       winget
+Mozilla Firefox (nn-NO)                         Mozilla.Firefox.nn-NO                        161.0           Moniker: firefox       winget
+Mozilla Firefox (oc)                            Mozilla.Firefox.oc                           161.0           Moniker: firefox       winget
+Mozilla Firefox (pa-IN)                         Mozilla.Firefox.pa-IN                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (pl)                            Mozilla.Firefox.pl                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (pt-BR)                         Mozilla.Firefox.pt-BR                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (pt-PT)                         Mozilla.Firefox.pt-PT                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (rm)                            Mozilla.Firefox.rm                           161.0           Moniker: firefox       winget
+Mozilla Firefox (ro)                            Mozilla.Firefox.ro                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ru)                            Mozilla.Firefox.ru                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (sc)                            Mozilla.Firefox.sc                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (sco)                           Mozilla.Firefox.sco                          161.0           Moniker: firefox       winget
+Mozilla Firefox (si)                            Mozilla.Firefox.si                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (sk)                            Mozilla.Firefox.sk                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (sl)                            Mozilla.Firefox.sl                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (son)                           Mozilla.Firefox.son                          160.0.1         Moniker: firefox       winget
+Mozilla Firefox (sq)                            Mozilla.Firefox.sq                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (sr)                            Mozilla.Firefox.sr                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (sv-SE)                         Mozilla.Firefox.sv-SE                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (szl)                           Mozilla.Firefox.szl                          160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ta)                            Mozilla.Firefox.ta                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (te)                            Mozilla.Firefox.te                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (tg)                            Mozilla.Firefox.tg                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (th)                            Mozilla.Firefox.th                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (tl)                            Mozilla.Firefox.tl                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (tr)                            Mozilla.Firefox.tr                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (trs)                           Mozilla.Firefox.trs                          160.0.1         Moniker: firefox       winget
+Mozilla Firefox (uk)                            Mozilla.Firefox.uk                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (ur)                            Mozilla.Firefox.ur                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (uz)                            Mozilla.Firefox.uz                           161.0           Moniker: firefox       winget
+Mozilla Firefox (vi)                            Mozilla.Firefox.vi                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (xh)                            Mozilla.Firefox.xh                           160.0.1         Moniker: firefox       winget
+Mozilla Firefox (zh-CN)                         Mozilla.Firefox.zh-CN                        160.0.1         Moniker: firefox       winget
+Mozilla Firefox (zh-TW)                         Mozilla.Firefox.zh-TW                        161.0           Moniker: firefox       winget
+Mozilla Firefox ESR (en-US)                     Mozilla.Firefox.ESR                          153.8.0         Command: firefox       winget
+Mercury Browser AVX1                            Alex313031.Mercury                           129.0.2         Tag: firefox           winget
+Mercury AVX2                                    Alex313031.Mercury.AVX2                      129.0.2         Tag: firefox           winget
+Browser Tamer                                   aloneguid.bt                                 6.3.2           Tag: firefox           winget
+ABDownloadManager                               amir1376.ABDownloadManager                   1.11.4          Tag: firefox           winget
+Mypal                                           Feodor2.Mypal                                78.0.2          Tag: firefox           winget
+PWAsForFirefox                                  filips.FirefoxPWA                            2.20.1          Tag: firefox           winget
+Browser Bookmarks for PowerToys Command Palette GOODJINC.CmdPalBrowserBookmarks              0.2.3           Tag: firefox           winget
+MozBackup                                       JasnaPaka.MozBackup                          1.5.1           Tag: firefox           winget
+LibreWolf                                       LibreWolf.LibreWolf                          161.0-1         Tag: firefox           winget
+Keywise                                         lkraider.Keywise                             2.4.0           Tag: firefox           winget
+Make Bing Your Search Engine                    Microsoft.MakeBingYourSearchEngine           1.7.57.1        Tag: firefox           winget
+Crash Firefox Intentionally                     Mozilla.CrashFirefoxIntentionally            1               Tag: firefox           winget
+Firefox Developer Edition (en-US)               Mozilla.Firefox.DeveloperEdition             162.0           Tag: firefox           winget
+geckodriver                                     Mozilla.GeckoDriver                          0.37.1          Tag: firefox           winget
+RheoEcho Boundless LeafSheep                    Rheoecho.leafsheep                           1.1.0.0         Tag: firefox           winget
+ff-rdp                                          ractive.ff-rdp                               0.5.1           Tag: firefox           winget
+Zen Browser                                     Zen-Team.Zen-Browser                         1.24.3b         Tag: firefox           winget
+Profile Manager                                 Mozilla.ProfileManager                       1.0             Tag: firefox           winget
+Zen Browser - Twilight                          Zen-Team.Zen-Browser.Twilight                1.26t           Tag: firefox           winget
+BrowserDownloadsView                            NirSoft.BrowserDownloadsView                 1.51            Tag: Firefox           winget
+Moonscraper Chart Editor                        Firefox2000000.MoonscraperChartEditor        1.5.13                                 winget
+Firefox Beta (MSIX)                             Mozilla.Firefox.Beta.MSIX                    162.0.2.0                              winget
+Firefox Developer Edition (MSIX)                Mozilla.Firefox.DeveloperEdition.MSIX        162.0.2.0                              winget
+Firefox Developer Edition (ach)                 Mozilla.Firefox.DeveloperEdition.ach         151.0                                  winget
+Firefox Developer Edition (af)                  Mozilla.Firefox.DeveloperEdition.af          151.0                                  winget
+Firefox Developer Edition (an)                  Mozilla.Firefox.DeveloperEdition.an          151.0                                  winget
+Firefox Developer Edition (ar)                  Mozilla.Firefox.DeveloperEdition.ar          151.0                                  winget
+Firefox Developer Edition (ast)                 Mozilla.Firefox.DeveloperEdition.ast         151.0                                  winget
+Firefox Developer Edition (az)                  Mozilla.Firefox.DeveloperEdition.az          151.0                                  winget
+Firefox Developer Edition (be)                  Mozilla.Firefox.DeveloperEdition.be          151.0                                  winget
+Firefox Developer Edition (bg)                  Mozilla.Firefox.DeveloperEdition.bg          151.0                                  winget
+Firefox Developer Edition (bn)                  Mozilla.Firefox.DeveloperEdition.bn          151.0                                  winget
+Firefox Developer Edition (br)                  Mozilla.Firefox.DeveloperEdition.br          151.0                                  winget
+Firefox Developer Edition (bs)                  Mozilla.Firefox.DeveloperEdition.bs          151.0                                  winget
+Firefox Developer Edition (ca-valencia)         Mozilla.Firefox.DeveloperEdition.ca-valencia 151.0                                  winget
+Firefox Developer Edition (ca)                  Mozilla.Firefox.DeveloperEdition.ca          151.0                                  winget
+Firefox Developer Edition (cak)                 Mozilla.Firefox.DeveloperEdition.cak         151.0                                  winget
+Firefox Developer Edition (cs)                  Mozilla.Firefox.DeveloperEdition.cs          151.0                                  winget
+Firefox Developer Edition (cy)                  Mozilla.Firefox.DeveloperEdition.cy          151.0                                  winget
+Firefox Developer Edition (da)                  Mozilla.Firefox.DeveloperEdition.da          151.0                                  winget
+Firefox Developer Edition (de)                  Mozilla.Firefox.DeveloperEdition.de          151.0                                  winget
+Firefox Developer Edition (dsb)                 Mozilla.Firefox.DeveloperEdition.dsb         151.0                                  winget
+Firefox Developer Edition (el)                  Mozilla.Firefox.DeveloperEdition.el          151.0                                  winget
+Firefox Developer Edition (en-CA)               Mozilla.Firefox.DeveloperEdition.en-CA       151.0                                  winget
+Firefox Developer Edition (en-GB)               Mozilla.Firefox.DeveloperEdition.en-GB       151.0                                  winget
+Firefox Developer Edition (eo)                  Mozilla.Firefox.DeveloperEdition.eo          151.0                                  winget
+Firefox Developer Edition (es-AR)               Mozilla.Firefox.DeveloperEdition.es-AR       151.0                                  winget
+Firefox Developer Edition (es-CL)               Mozilla.Firefox.DeveloperEdition.es-CL       151.0                                  winget
+Firefox Developer Edition (es-ES)               Mozilla.Firefox.DeveloperEdition.es-ES       151.0                                  winget
+Firefox Developer Edition (es-MX)               Mozilla.Firefox.DeveloperEdition.es-MX       151.0                                  winget
+Firefox Developer Edition (et)                  Mozilla.Firefox.DeveloperEdition.et          151.0                                  winget
+Firefox Developer Edition (eu)                  Mozilla.Firefox.DeveloperEdition.eu          151.0                                  winget
+Firefox Developer Edition (fa)                  Mozilla.Firefox.DeveloperEdition.fa          151.0                                  winget
+Firefox Developer Edition (ff)                  Mozilla.Firefox.DeveloperEdition.ff          151.0                                  winget
+Firefox Developer Edition (fi)                  Mozilla.Firefox.DeveloperEdition.fi          151.0                                  winget
+Firefox Developer Edition (fr)                  Mozilla.Firefox.DeveloperEdition.fr          151.0                                  winget
+Firefox Developer Edition (fur)                 Mozilla.Firefox.DeveloperEdition.fur         151.0                                  winget
+Firefox Developer Edition (fy-NL)               Mozilla.Firefox.DeveloperEdition.fy-NL       151.0                                  winget
+Firefox Developer Edition (ga-IE)               Mozilla.Firefox.DeveloperEdition.ga-IE       151.0                                  winget
+Firefox Developer Edition (gd)                  Mozilla.Firefox.DeveloperEdition.gd          151.0                                  winget
+Firefox Developer Edition (gl)                  Mozilla.Firefox.DeveloperEdition.gl          151.0                                  winget
+Firefox Developer Edition (gn)                  Mozilla.Firefox.DeveloperEdition.gn          151.0                                  winget
+Firefox Developer Edition (gu-IN)               Mozilla.Firefox.DeveloperEdition.gu-IN       151.0                                  winget
+Firefox Developer Edition (he)                  Mozilla.Firefox.DeveloperEdition.he          151.0                                  winget
+Firefox Developer Edition (hi-IN)               Mozilla.Firefox.DeveloperEdition.hi-IN       151.0                                  winget
+Firefox Developer Edition (hr)                  Mozilla.Firefox.DeveloperEdition.hr          151.0                                  winget
+Firefox Developer Edition (hsb)                 Mozilla.Firefox.DeveloperEdition.hsb         151.0                                  winget
+Firefox Developer Edition (hu)                  Mozilla.Firefox.DeveloperEdition.hu          151.0                                  winget
+Firefox Developer Edition (hy-AM)               Mozilla.Firefox.DeveloperEdition.hy-AM       151.0                                  winget
+Firefox Developer Edition (ia)                  Mozilla.Firefox.DeveloperEdition.ia          151.0                                  winget
+Firefox Developer Edition (id)                  Mozilla.Firefox.DeveloperEdition.id          151.0                                  winget
+Firefox Developer Edition (is)                  Mozilla.Firefox.DeveloperEdition.is          151.0                                  winget
+Firefox Developer Edition (it)                  Mozilla.Firefox.DeveloperEdition.it          151.0                                  winget
+Firefox Developer Edition (ja)                  Mozilla.Firefox.DeveloperEdition.ja          151.0                                  winget
+Firefox Developer Edition (ka)                  Mozilla.Firefox.DeveloperEdition.ka          151.0                                  winget
+Firefox Developer Edition (kab)                 Mozilla.Firefox.DeveloperEdition.kab         151.0                                  winget
+Firefox Developer Edition (kk)                  Mozilla.Firefox.DeveloperEdition.kk          151.0                                  winget
+Firefox Developer Edition (km)                  Mozilla.Firefox.DeveloperEdition.km          151.0                                  winget
+Firefox Developer Edition (kn)                  Mozilla.Firefox.DeveloperEdition.kn          151.0                                  winget
+Firefox Developer Edition (ko)                  Mozilla.Firefox.DeveloperEdition.ko          151.0                                  winget
+Firefox Developer Edition (lij)                 Mozilla.Firefox.DeveloperEdition.lij         151.0                                  winget
+Firefox Developer Edition (lt)                  Mozilla.Firefox.DeveloperEdition.lt          151.0                                  winget
+Firefox Developer Edition (lv)                  Mozilla.Firefox.DeveloperEdition.lv          151.0                                  winget
+Firefox Developer Edition (mk)                  Mozilla.Firefox.DeveloperEdition.mk          151.0                                  winget
+Firefox Developer Edition (mr)                  Mozilla.Firefox.DeveloperEdition.mr          151.0                                  winget
+Firefox Developer Edition (ms)                  Mozilla.Firefox.DeveloperEdition.ms          151.0                                  winget
+Firefox Developer Edition (my)                  Mozilla.Firefox.DeveloperEdition.my          151.0                                  winget
+Firefox Developer Edition (nb-NO)               Mozilla.Firefox.DeveloperEdition.nb-NO       151.0                                  winget
+Firefox Developer Edition (ne-NP)               Mozilla.Firefox.DeveloperEdition.ne-NP       151.0                                  winget
+Firefox Developer Edition (nl)                  Mozilla.Firefox.DeveloperEdition.nl          151.0                                  winget
+Firefox Developer Edition (nn-NO)               Mozilla.Firefox.DeveloperEdition.nn-NO       151.0                                  winget
+Firefox Developer Edition (oc)                  Mozilla.Firefox.DeveloperEdition.oc          151.0                                  winget
+Firefox Developer Edition (pa-IN)               Mozilla.Firefox.DeveloperEdition.pa-IN       151.0                                  winget
+Firefox Developer Edition (pl)                  Mozilla.Firefox.DeveloperEdition.pl          151.0                                  winget
+Firefox Developer Edition (pt-BR)               Mozilla.Firefox.DeveloperEdition.pt-BR       151.0                                  winget
+Firefox Developer Edition (pt-PT)               Mozilla.Firefox.DeveloperEdition.pt-PT       151.0                                  winget
+Firefox Developer Edition (rm)                  Mozilla.Firefox.DeveloperEdition.rm          151.0                                  winget
+Firefox Developer Edition (ro)                  Mozilla.Firefox.DeveloperEdition.ro          151.0                                  winget
+Firefox Developer Edition (ru)                  Mozilla.Firefox.DeveloperEdition.ru          151.0                                  winget
+Firefox Developer Edition (sc)                  Mozilla.Firefox.DeveloperEdition.sc          151.0                                  winget
+Firefox Developer Edition (sco)                 Mozilla.Firefox.DeveloperEdition.sco         151.0                                  winget
+Firefox Developer Edition (si)                  Mozilla.Firefox.DeveloperEdition.si          151.0                                  winget
+Firefox Developer Edition (sk)                  Mozilla.Firefox.DeveloperEdition.sk          151.0                                  winget
+Firefox Developer Edition (sl)                  Mozilla.Firefox.DeveloperEdition.sl          151.0                                  winget
+Firefox Developer Edition (son)                 Mozilla.Firefox.DeveloperEdition.son         151.0                                  winget
+Firefox Developer Edition (sq)                  Mozilla.Firefox.DeveloperEdition.sq          151.0                                  winget
+Firefox Developer Edition (sr)                  Mozilla.Firefox.DeveloperEdition.sr          151.0                                  winget
+Firefox Developer Edition (sv-SE)               Mozilla.Firefox.DeveloperEdition.sv-SE       151.0                                  winget
+Firefox Developer Edition (szl)                 Mozilla.Firefox.DeveloperEdition.szl         151.0                                  winget
+Firefox Developer Edition (ta)                  Mozilla.Firefox.DeveloperEdition.ta          151.0                                  winget
+Firefox Developer Edition (te)                  Mozilla.Firefox.DeveloperEdition.te          151.0                                  winget
+Firefox Developer Edition (tg)                  Mozilla.Firefox.DeveloperEdition.tg          151.0                                  winget
+Firefox Developer Edition (th)                  Mozilla.Firefox.DeveloperEdition.th          151.0                                  winget
+Firefox Developer Edition (tl)                  Mozilla.Firefox.DeveloperEdition.tl          151.0                                  winget
+Firefox Developer Edition (tr)                  Mozilla.Firefox.DeveloperEdition.tr          151.0                                  winget
+Firefox Developer Edition (trs)                 Mozilla.Firefox.DeveloperEdition.trs         151.0                                  winget
+Firefox Developer Edition (uk)                  Mozilla.Firefox.DeveloperEdition.uk          151.0                                  winget
+Firefox Developer Edition (ur)                  Mozilla.Firefox.DeveloperEdition.ur          151.0                                  winget
+Firefox Developer Edition (uz)                  Mozilla.Firefox.DeveloperEdition.uz          151.0                                  winget
+Firefox Developer Edition (vi)                  Mozilla.Firefox.DeveloperEdition.vi          151.0                                  winget
+Firefox Developer Edition (xh)                  Mozilla.Firefox.DeveloperEdition.xh          151.0                                  winget
+Firefox Developer Edition (zh-CN)               Mozilla.Firefox.DeveloperEdition.zh-CN       151.0                                  winget
+Firefox Developer Edition (zh-TW)               Mozilla.Firefox.DeveloperEdition.zh-TW       151.0                                  winget
+Mozilla Firefox ESR (MSIX)                      Mozilla.Firefox.ESR.MSIX                     153.8.0                                winget
+Mozilla Firefox ESR (ach)                       Mozilla.Firefox.ESR.ach                      153.8.0                                winget
+Mozilla Firefox ESR (af)                        Mozilla.Firefox.ESR.af                       153.8.0                                winget
+Mozilla Firefox ESR (an)                        Mozilla.Firefox.ESR.an                       153.8.0                                winget
+Mozilla Firefox ESR (ar)                        Mozilla.Firefox.ESR.ar                       153.8.0                                winget
+Mozilla Firefox ESR (ast)                       Mozilla.Firefox.ESR.ast                      153.8.0                                winget
+Mozilla Firefox ESR (az)                        Mozilla.Firefox.ESR.az                       153.8.0                                winget
+Mozilla Firefox ESR (be)                        Mozilla.Firefox.ESR.be                       153.7.0                                winget
+Mozilla Firefox ESR (bg)                        Mozilla.Firefox.ESR.bg                       153.8.0                                winget
+Mozilla Firefox ESR (bn)                        Mozilla.Firefox.ESR.bn                       153.7.0                                winget
+Mozilla Firefox ESR (br)                        Mozilla.Firefox.ESR.br                       153.8.0                                winget
+Mozilla Firefox ESR (bs)                        Mozilla.Firefox.ESR.bs                       153.8.0                                winget
+Mozilla Firefox ESR (ca-valencia)               Mozilla.Firefox.ESR.ca-valencia              153.8.0                                winget
+Mozilla Firefox ESR (ca)                        Mozilla.Firefox.ESR.ca                       153.8.0                                winget
+Mozilla Firefox ESR (cak)                       Mozilla.Firefox.ESR.cak                      153.8.0                                winget
+Mozilla Firefox ESR (cs)                        Mozilla.Firefox.ESR.cs                       153.8.0                                winget
+Mozilla Firefox ESR (cy)                        Mozilla.Firefox.ESR.cy                       153.8.0                                winget
+Mozilla Firefox ESR (da)                        Mozilla.Firefox.ESR.da                       153.8.0                                winget
+Mozilla Firefox ESR (de)                        Mozilla.Firefox.ESR.de                       153.8.0                                winget
+Mozilla Firefox ESR (dsb)                       Mozilla.Firefox.ESR.dsb                      153.8.0                                winget
+Mozilla Firefox ESR (el)                        Mozilla.Firefox.ESR.el                       153.8.0                                winget
+Mozilla Firefox ESR (en-CA)                     Mozilla.Firefox.ESR.en-CA                    153.8.0                                winget
+Mozilla Firefox ESR (en-GB)                     Mozilla.Firefox.ESR.en-GB                    153.8.0                                winget
+Mozilla Firefox ESR (eo)                        Mozilla.Firefox.ESR.eo                       153.8.0                                winget
+Mozilla Firefox ESR (es-AR)                     Mozilla.Firefox.ESR.es-AR                    153.8.0                                winget
+Mozilla Firefox ESR (es-CL)                     Mozilla.Firefox.ESR.es-CL                    153.8.0                                winget
+Mozilla Firefox ESR (es-ES)                     Mozilla.Firefox.ESR.es-ES                    153.8.0                                winget
+Mozilla Firefox ESR (es-MX)                     Mozilla.Firefox.ESR.es-MX                    153.8.0                                winget
+Mozilla Firefox ESR (et)                        Mozilla.Firefox.ESR.et                       153.8.0                                winget
+Mozilla Firefox ESR (eu)                        Mozilla.Firefox.ESR.eu                       153.8.0                                winget
+Mozilla Firefox ESR (fa)                        Mozilla.Firefox.ESR.fa                       153.8.0                                winget
+Mozilla Firefox ESR (ff)                        Mozilla.Firefox.ESR.ff                       153.8.0                                winget
+Mozilla Firefox ESR (fi)                        Mozilla.Firefox.ESR.fi                       153.8.0                                winget
+Mozilla Firefox ESR (fr)                        Mozilla.Firefox.ESR.fr                       153.8.0                                winget
+Mozilla Firefox ESR (fur)                       Mozilla.Firefox.ESR.fur                      153.8.0                                winget
+Mozilla Firefox ESR (fy-NL)                     Mozilla.Firefox.ESR.fy-NL                    153.8.0                                winget
+Mozilla Firefox ESR (ga-IE)                     Mozilla.Firefox.ESR.ga-IE                    153.8.0                                winget
+Mozilla Firefox ESR (gd)                        Mozilla.Firefox.ESR.gd                       153.8.0                                winget
+Mozilla Firefox ESR (gl)                        Mozilla.Firefox.ESR.gl                       153.8.0                                winget
+Mozilla Firefox ESR (gn)                        Mozilla.Firefox.ESR.gn                       153.8.0                                winget
+Mozilla Firefox ESR (gu-IN)                     Mozilla.Firefox.ESR.gu-IN                    153.8.0                                winget
+Mozilla Firefox ESR (he)                        Mozilla.Firefox.ESR.he                       153.8.0                                winget
+Mozilla Firefox ESR (hi-IN)                     Mozilla.Firefox.ESR.hi-IN                    153.8.0                                winget
+Mozilla Firefox ESR (hr)                        Mozilla.Firefox.ESR.hr                       153.8.0                                winget
+Mozilla Firefox ESR (hsb)                       Mozilla.Firefox.ESR.hsb                      153.8.0                                winget
+Mozilla Firefox ESR (hu)                        Mozilla.Firefox.ESR.hu                       153.8.0                                winget
+Mozilla Firefox ESR (hy-AM)                     Mozilla.Firefox.ESR.hy-AM                    153.8.0                                winget
+Mozilla Firefox ESR (ia)                        Mozilla.Firefox.ESR.ia                       153.8.0                                winget
+Mozilla Firefox ESR (id)                        Mozilla.Firefox.ESR.id                       153.8.0                                winget
+Mozilla Firefox ESR (is)                        Mozilla.Firefox.ESR.is                       153.8.0                                winget
+Mozilla Firefox ESR (it)                        Mozilla.Firefox.ESR.it                       153.8.0                                winget
+Mozilla Firefox ESR (ja)                        Mozilla.Firefox.ESR.ja                       153.8.0                                winget
+Mozilla Firefox ESR (ka)                        Mozilla.Firefox.ESR.ka                       153.8.0                                winget
+Mozilla Firefox ESR (kab)                       Mozilla.Firefox.ESR.kab                      153.8.0                                winget
+Mozilla Firefox ESR (kk)                        Mozilla.Firefox.ESR.kk                       153.8.0                                winget
+Mozilla Firefox ESR (km)                        Mozilla.Firefox.ESR.km                       153.8.0                                winget
+Mozilla Firefox ESR (kn)                        Mozilla.Firefox.ESR.kn                       153.8.0                                winget
+Mozilla Firefox ESR (ko)                        Mozilla.Firefox.ESR.ko                       153.8.0                                winget
+Mozilla Firefox ESR (lij)                       Mozilla.Firefox.ESR.lij                      153.8.0                                winget
+Mozilla Firefox ESR (lt)                        Mozilla.Firefox.ESR.lt                       153.8.0                                winget
+Mozilla Firefox ESR (lv)                        Mozilla.Firefox.ESR.lv                       153.8.0                                winget
+Mozilla Firefox ESR (mk)                        Mozilla.Firefox.ESR.mk                       153.8.0                                winget
+Mozilla Firefox ESR (mr)                        Mozilla.Firefox.ESR.mr                       153.8.0                                winget
+Mozilla Firefox ESR (ms)                        Mozilla.Firefox.ESR.ms                       153.8.0                                winget
+Mozilla Firefox ESR (my)                        Mozilla.Firefox.ESR.my                       153.8.0                                winget
+Mozilla Firefox ESR (nb-NO)                     Mozilla.Firefox.ESR.nb-NO                    153.8.0                                winget
+Mozilla Firefox ESR (ne-NP)                     Mozilla.Firefox.ESR.ne-NP                    153.8.0                                winget
+Mozilla Firefox ESR (nl)                        Mozilla.Firefox.ESR.nl                       153.8.0                                winget
+Mozilla Firefox ESR (nn-NO)                     Mozilla.Firefox.ESR.nn-NO                    153.8.0                                winget
+Mozilla Firefox ESR (oc)                        Mozilla.Firefox.ESR.oc                       153.8.0                                winget
+Mozilla Firefox ESR (pa-IN)                     Mozilla.Firefox.ESR.pa-IN                    153.8.0                                winget
+Mozilla Firefox ESR (pl)                        Mozilla.Firefox.ESR.pl                       153.8.0                                winget
+Mozilla Firefox ESR (pt-BR)                     Mozilla.Firefox.ESR.pt-BR                    153.8.0                                winget
+Mozilla Firefox ESR (pt-PT)                     Mozilla.Firefox.ESR.pt-PT                    153.8.0                                winget
+Mozilla Firefox ESR (rm)                        Mozilla.Firefox.ESR.rm                       153.8.0                                winget
+Mozilla Firefox ESR (ro)                        Mozilla.Firefox.ESR.ro                       153.8.0                                winget
+Mozilla Firefox ESR (ru)                        Mozilla.Firefox.ESR.ru                       153.8.0                                winget
+Mozilla Firefox ESR (sat)                       Mozilla.Firefox.ESR.sat                      153.1.0                                winget
+Mozilla Firefox ESR (sc)                        Mozilla.Firefox.ESR.sc                       153.8.0                                winget
+Mozilla Firefox ESR (sco)                       Mozilla.Firefox.ESR.sco                      153.8.0                                winget
+Mozilla Firefox ESR (si)                        Mozilla.Firefox.ESR.si                       153.8.0                                winget
+Mozilla Firefox ESR (sk)                        Mozilla.Firefox.ESR.sk                       153.7.0                                winget
+Mozilla Firefox ESR (skr)                       Mozilla.Firefox.ESR.skr                      153.1.0                                winget
+Mozilla Firefox ESR (sl)                        Mozilla.Firefox.ESR.sl                       153.8.0                                winget
+Mozilla Firefox ESR (son)                       Mozilla.Firefox.ESR.son                      153.8.0                                winget
+Mozilla Firefox ESR (sq)                        Mozilla.Firefox.ESR.sq                       153.8.0                                winget
+Mozilla Firefox ESR (sr)                        Mozilla.Firefox.ESR.sr                       153.8.0                                winget
+Mozilla Firefox ESR (sv-SE)                     Mozilla.Firefox.ESR.sv-SE                    153.8.0                                winget
+Mozilla Firefox ESR (szl)                       Mozilla.Firefox.ESR.szl                      153.8.0                                winget
+Mozilla Firefox ESR (ta)                        Mozilla.Firefox.ESR.ta                       153.7.0                                winget
+Mozilla Firefox ESR (te)                        Mozilla.Firefox.ESR.te                       153.8.0                                winget
+Mozilla Firefox ESR (tg)                        Mozilla.Firefox.ESR.tg                       153.7.0                                winget
+Mozilla Firefox ESR (th)                        Mozilla.Firefox.ESR.th                       153.7.0                                winget
+Mozilla Firefox ESR (tl)                        Mozilla.Firefox.ESR.tl                       153.7.0                                winget
+Mozilla Firefox ESR (tr)                        Mozilla.Firefox.ESR.tr                       153.7.0                                winget
+Mozilla Firefox ESR (trs)                       Mozilla.Firefox.ESR.trs                      153.7.0                                winget
+Mozilla Firefox ESR (uk)                        Mozilla.Firefox.ESR.uk                       153.7.0                                winget
+Mozilla Firefox ESR (ur)                        Mozilla.Firefox.ESR.ur                       153.7.0                                winget
+Mozilla Firefox ESR (uz)                        Mozilla.Firefox.ESR.uz                       153.7.0                                winget
+Mozilla Firefox ESR (vi)                        Mozilla.Firefox.ESR.vi                       153.7.0                                winget
+Mozilla Firefox ESR (xh)                        Mozilla.Firefox.ESR.xh                       153.7.0                                winget
+Mozilla Firefox ESR (zh-CN)                     Mozilla.Firefox.ESR.zh-CN                    153.7.0                                winget
+Mozilla Firefox ESR (zh-TW)                     Mozilla.Firefox.ESR.zh-TW                    153.7.0                                winget
+Mozilla Firefox (MSIX) Nightly                  Mozilla.Firefox.Nightly.MSIX                 163.2611.2509.0                        winget
+Firefox - Unbranded Build - Beta                Mozilla.Firefox.Unbranded.Beta               147.0b1                                winget
+Profile Switcher for Firefox Connector          nulldev.ProfileSwitcherforFirefox            0.1.1                                  winget
+Mozilla Firefox                                 9NZVDKPMR9RD                                 Unknown                                msstore
+Ablaze Floorp                                   Ablaze.Floorp                                12.21.0@159.0   Tag: firefox-fork      winget
+r3dfox                                          EclipseCommunity.r3dfox                      153.7.0         Tag: firefox-fork      winget
+Ghostery Private Browser                        Ghostery.GhosteryDawn                        2024.8.2        Tag: firefoxfork       winget
+Mozilla Flowstate Pinebuild                     Mozilla.Flowstate                            106.0a1         Tag: mozillafirefox106 winget
+ffsend                                          TimVisee.ffsend                              0.2.76          Tag: firefox-send      winget

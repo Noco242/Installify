@@ -1,0 +1,35 @@
+Gefunden VLC media player [VideoLAN.VLC]
+Version: 3.0.24
+Herausgeber: VideoLAN
+Herausgeber-URL: https://www.videolan.org/
+Herausgeber-Support-URL: https://www.videolan.org/support/
+Autor: VideoLAN
+Moniker: vlc
+Beschreibung:
+  VLC is a free and open source cross-platform multimedia player and framework
+  that plays most multimedia files as well as DVDs, Audio CDs, VCDs, and various
+  streaming protocols.
+  
+  Simple, fast and powerful
+    Plays everything - Files, Discs, Webcams, Devices and Streams.
+    Plays most codecs with no codec packs needed - MPEG-2, MPEG-4, H.264, MKV, WebM,
+      WMV, MP3...
+    Completely Free - no spyware, no ads and no user tracking.
+Startseite: https://www.videolan.org/vlc/
+Lizenz: GPL-2.0
+Lizenz-URL: https://code.videolan.org/videolan/vlc/-/blob/HEAD/COPYING
+Markierungen:
+  audio-player
+  audioplayer
+  cross-platform
+  dvd
+  foss
+  media-player
+  multimedia
+  video-player
+Installationsprogramm:
+  Installertyp: wix
+  Installer-URL: https://download.videolan.org/pub/videolan/vlc/3.0.24/winarm64/vlc-3.0.24-winarm64.msi
+  Sha256-Installer: a9f5268006d51cf593a8d20edac3cc70aa65fd87ac37fa0a62c7509531996aee
+  Freigabedatum: 2026-09-21
+  Unterstützte Offlineverteilung: true

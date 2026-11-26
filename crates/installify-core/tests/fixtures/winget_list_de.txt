@@ -1,0 +1,301 @@
+﻿Name                                                            ID                                                                                      Version                 Verfügbar       Quelle
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Air                                                             JetBrains.Air.Preview                                                                   262.1037 Public Preview 262.1102.13     winget
+Air                                                             JetBrains.Air.Preview                                                                   262.579 Public Preview                  winget
+AirShellExt                                                     MSIX\AirShellExt_262.834.70.0_neutral__b075yrshpa30c                                    262.834.70.0                            
+Android SDK Platform-Tools                                      Google.PlatformTools                                                                    37.0.2                  37.0.3          winget
+App-Installer                                                   Microsoft.AppInstaller                                                                  1.29.380.0                              winget
+Apple Music                                                     MSIX\AppleInc.AppleMusicWin_1.1792.39942.0_arm64__nzyj5cx40ttqa                         1.1792.39942.0                          
+ArtCraft Launcher                                               ARP\Machine\Arm64\{50B731C8-38B7-4C36-9583-89006AE2CE15}                                0.14.1                                  
+AutoSuperResolution                                             MSIX\Microsoft.AutoSuperResolution_1.0.20.0_arm64__8wekyb3d8bbwe                        1.0.20.0                                
+AV1 Video Extension                                             MSIX\Microsoft.AV1VideoExtension_2.0.35.0_arm64__8wekyb3d8bbwe                          2.0.35.0                                
+AVC Encoder-Videoerweiterung                                    MSIX\Microsoft.AVCEncoderVideoExtension_1.1.57.0_arm64__8wekyb3d8bbwe                   1.1.57.0                                
+CADCraft                                                        ArtCraft.CadCraft                                                                       0.17.1                  0.20.1          winget
+Canva                                                           XP8K17RNMM8MTN                                                                          1.128.0                                 msstore
+CDBurnerXP                                                      ARP\Machine\Arm64\{7E265513-8CDA-4631-B696-F40D983F3B07}_is1                            4.5.8.7128                              
+Chrome Remote Desktop                                           ARP\User\Arm64\624f4255e6958f6fff4d3907edfc2750                                         1.0                                     
+Cisco Secure Client - AnyConnect VPN                            ARP\Machine\X86\Cisco Secure Client - AnyConnect VPN                                    5.1.12.146                              
+Claude                                                          Anthropic.Claude                                                                        6.28899.6.0                             winget
+Copilot                                                         ARP\Machine\X86\Microsoft Copilot                                                       158.0.4370.33                           
+Copilot                                                         Microsoft.365Copilot                                                                    158.0.4370.33                           winget
+Craft Anything                                                  ArtCraft.CraftAnything                                                                  0.4.0                   0.6.1           winget
+DataGrip                                                        ARP\User\Arm64\JetBrains Toolbox (datagrip) ac86e8fe-2cb2-4717-ae17-3f1324ec0d30        2026.2.6                                
+DeckCraft                                                       ArtCraft.DeckCraft                                                                      0.15.1                  0.18.1          winget
+Deskflow                                                        Deskflow.Deskflow                                                                       1.27.0.0                                winget
+Deutsch Local Experience Pack                                   MSIX\Microsoft.LanguageExperiencePackde-DE_26100.171.280.0_neutral__8wekyb3d8bbwe       26100.171.280.0                         
+Discord                                                         ARP\User\Arm64\Discord                                                                  1.0.60                                  
+Docker Desktop                                                  Docker.DockerDesktop                                                                    4.100.1                                 winget
+Dolby Access OEM                                                MSIX\DolbyLaboratories.DolbyAccessOEM_3.27.13890.0_arm64__rz1tebttyb220                 3.27.13890.0                            
+Dolby Digital Plus decoder for PC OEMs                          MSIX\DolbyLaboratories.DolbyDigitalPlusDecoderOEM_1.2.591.0_arm64__rz1tebttyb220        1.2.591.0                               
+Dolby Vision Extensions                                         MSIX\DolbyLaboratories.DolbyVisionAccess_2.20503.802.0_arm64__rz1tebttyb220             2.20503.802.0                           
+DVDFab 13 (x64) (26/10/2026)                                    ARP\Machine\X86\DVDFab 13 (x64)                                                         13.0.7.0                                
+EffectCraft                                                     ArtCraft.EffectCraft                                                                    0.21.1                  0.25.1          winget
+Feedback-Hub                                                    MSIX\Microsoft.WindowsFeedbackHub_2.2609.102.0_arm64__8wekyb3d8bbwe                     2.2609.102.0                            
+FFmpeg                                                          Gyan.FFmpeg                                                                             9.0.2                   9.1             winget
+Files App                                                       MSIX\49306atecsolution.FilesUWP_4.3.0.0_arm64__et10x9a9vyk8t                            4.3.0.0                                 
+FilmCraft                                                       ArtCraft.FilmCraft                                                                      0.20.1                                  winget
+Fotos                                                           ARP\User\Arm64\ODPhotosOneDriveSetup.exe                                                26.212.1029.0006                        
+Fotos                                                           MSIX\Microsoft.OneDrive.Photos_26.212.1029.6_neutral__8wekyb3d8bbwe                     26.212.1029.6                           
+Game Bar                                                        MSIX\Microsoft.XboxGamingOverlay_7.326.11042.0_arm64__8wekyb3d8bbwe                     7.326.11042.0                           
+Game Speech Window                                              MSIX\Microsoft.XboxSpeechToTextOverlay_1.97.17002.0_arm64__8wekyb3d8bbwe                1.97.17002.0                            
+GIMP                                                            MSIX\GIMP.43237F745459_3.2.80.0_arm64__nq49gba4h4mx8                                    3.2.80.0                                
+Git                                                             Git.Git                                                                                 2.56.1                                  winget
+GitHub CLI                                                      GitHub.cli                                                                              2.104.0                 2.106.0         winget
+Google Chrome                                                   Google.Chrome.EXE                                                                       158.0.8127.38           158.0.8127.89   winget
+GridCraft                                                       ArtCraft.GridCraft                                                                      0.16.1                  0.19.1          winget
+HandBrake 1.11.2                                                HandBrake.HandBrake                                                                     1.11.2                                  winget
+HEIF-Bilderweiterung                                            MSIX\Microsoft.HEIFImageExtension_1.2.65.0_arm64__8wekyb3d8bbwe                         1.2.65.0                                
+HEVC-Videoerweiterungen vom Gerätehersteller                    MSIX\Microsoft.HEVCVideoExtension_2.5.48.0_arm64__8wekyb3d8bbwe                         2.5.48.0                                
+Hilfe anfordern                                                 MSIX\Microsoft.GetHelp_10.2409.42652.0_arm64__8wekyb3d8bbwe                             10.2409.42652.0                         
+Home Assistant                                                  ARP\User\Arm64\859d8757a3fc91a8efed93835f2624ab                                         1.0                                     
+Host der Store-Benutzeroberfläche                               MSIX\Microsoft.StorePurchaseApp_22609.1401.1.0_arm64__8wekyb3d8bbwe                     22609.1401.1.0                          
+HP                                                              MSIX\AD2F1837.myHP_63.52646.16185.0_arm64__v10z8vjag6ke6                                63.52646.16185.0                        
+HP Enabling Services                                            ARP\Machine\Arm64\{901DD37D-49DD-4A14-9635-9215000CE432}                                6.10.1.1003                             
+HP Print Support Application                                    MSIX\AD2F1837.HPPrinterDriver_2605.1.4767.0_arm64__v10z8vjag6ke6                        2605.1.4767.0                           
+HP PSDr NTService Component                                     ARP\Machine\Arm64\{7FA28ED8-9D5F-490A-AABF-28872E95F2AA}                                11.8.0.0                                
+iCloud                                                          MSIX\AppleInc.iCloud_15.11.50.0_x64__nzyj5cx40ttqa                                      15.11.50.0                              
+iCloud Outlook                                                  ARP\Machine\Arm64\{B8056148-C2ED-44EC-A3D1-93FDA8B120FC}                                13.4.0.101                              
+Image Content Moderation Session                                MSIX\WindowsWorkload.ImageContentModeration.1_1.2508.888.0_arm64__8wekyb3d8bbwe         1.2508.888.0                            
+Image Content Moderation Session                                MSIX\WindowsWorkload.ImageContentModeration.Data.1_1.2508.888.0_arm64__8wekyb3d8bbwe    1.2508.888.0                            
+Image Search Session                                            MSIX\WindowsWorkload.ImageSearch.Data.3_1.7.817.0_arm64__8wekyb3d8bbwe                  1.7.817.0                               
+Image Search Session                                            MSIX\WindowsWorkload.ImageSearch.Qnn.3_1.2508.888.0_arm64__8wekyb3d8bbwe                1.2508.888.0                            
+Image Text Search Session                                       MSIX\WindowsWorkload.ImageTextSearch.Data.3_1.7.817.0_arm64__8wekyb3d8bbwe              1.7.817.0                               
+Image Text Search Session                                       MSIX\WindowsWorkload.ImageTextSearch.Qnn.3_1.2508.888.0_arm64__8wekyb3d8bbwe            1.2508.888.0                            
+Ink.Handwriting.de-DE.1.0                                       MSIX\Microsoft.Ink.Handwriting.de-DE.1.0_0.1377.316.0_arm64__8wekyb3d8bbwe              0.1377.316.0                            
+Ink.Handwriting.de-DE.1.0                                       MSIX\Microsoft.Ink.Handwriting.de-DE.1.0_0.1377.316.0_x64__8wekyb3d8bbwe                0.1377.316.0                            
+Ink.Handwriting.de-DE.1.0                                       MSIX\Microsoft.Ink.Handwriting.de-DE.1.0_0.1377.316.0_x86__8wekyb3d8bbwe                0.1377.316.0                            
+Java 8 Update 511 (64-bit)                                      Oracle.JavaRuntimeEnvironment                                                           8.0.5110.32             8.0.5130.4      winget
+JetBrains Toolbox                                               JetBrains.Toolbox                                                                       3.9.2.89815                             winget
+KNIME Analytics Platform                                        ARP\User\Arm64\{61835C86-6D51-497F-A6BD-F0B4A8F0014A}_is1                               5.7.0                                   
+LinkedIn                                                        MSIX\7EE7776C.LinkedInforWindows_3.0.43.0_x64__w1wdnht996qgy                            3.0.43.0                                
+LM Studio 0.4.27+2                                              ElementLabs.LMStudio                                                                    0.4.27+2                0.4.29+2        winget
+Local AI Manager for Microsoft 365                              MSIX\aimgr_0.20.65.0_arm64__8wekyb3d8bbwe                                               0.20.65.0                               
+LocalSend MSIX Helper                                           MSIX\LocalSend.App_1.18.2.0_x64__jmy6vbphemg6y                                          1.18.2.0                                
+LocalSend Version 1.18.2                                        LocalSend.LocalSend                                                                     1.18.2                  1.19.0          winget
+Logi Options+                                                   Logitech.OptionsPlus                                                                    2.9.1013853                             winget
+Logi Plugin Service                                             ARP\Machine\Arm64\{704B6BE1-0C4F-4DCF-AF1C-345E5A7CB182}                                6.4.2.3414                              
+MakeMKV v2.0.0                                                  GuinpinSoft.MakeMKV                                                                     v2.0.0                                  winget
+Mealie                                                          ARP\User\Arm64\a9a2820381abccb19f13f3e85e1a9a91                                         1.0                                     
+Microsoft .Net Native Framework Package 2.2                     MSIX\Microsoft.NET.Native.Framework.2.2_2.2.29512.0_arm64__8wekyb3d8bbwe                2.2.29512.0                             
+Microsoft .Net Native Framework Package 2.2                     MSIX\Microsoft.NET.Native.Framework.2.2_2.2.29512.0_x64__8wekyb3d8bbwe                  2.2.29512.0                             
+Microsoft .Net Native Framework Package 2.2                     MSIX\Microsoft.NET.Native.Framework.2.2_2.2.29512.0_x86__8wekyb3d8bbwe                  2.2.29512.0                             
+Microsoft .Net Native Runtime Package 2.2                       Microsoft.DotNet.Native.Runtime                                                         2.2.28604.0                             winget
+Microsoft .Net Native Runtime Package 2.2                       Microsoft.DotNet.Native.Runtime                                                         2.2.28604.0                             winget
+Microsoft .Net Native Runtime Package 2.2                       Microsoft.DotNet.Native.Runtime                                                         2.2.28604.0                             winget
+Microsoft 365 - de-de                                           ARP\Machine\Arm64\O365HomePremRetail - de-de                                            16.0.20625.20108                        
+Microsoft Bing                                                  MSIX\Microsoft.BingSearch_1.2.162.0_arm64__8wekyb3d8bbwe                                1.2.162.0                               
+Microsoft Clipchamp                                             MSIX\Clipchamp.Clipchamp_4.7.10220.0_arm64__yxz26nhyzhsrt                               4.7.10220.0                             
+Microsoft Defender                                              MSIX\Microsoft.6365217CE6EB4_102.2611.9002.0_x64__8wekyb3d8bbwe                         102.2611.9002.0                         
+Microsoft Edge                                                  Microsoft.Edge                                                                          158.0.4370.33                           winget
+Microsoft Edge                                                  MSIX\Microsoft.MicrosoftEdge.Stable_152.0.4191.53_neutral__8wekyb3d8bbwe                152.0.4191.53                           
+Microsoft Edge für Game Bar                                     MSIX\Microsoft.Edge.GameAssist_1.0.4019.0_arm64__8wekyb3d8bbwe                          1.0.4019.0                              
+Microsoft Engagement Framework                                  MSIX\Microsoft.Services.Store.Engagement_10.0.23012.0_arm64__8wekyb3d8bbwe              10.0.23012.0                            
+Microsoft Engagement Framework                                  MSIX\Microsoft.Services.Store.Engagement_10.0.23012.0_x64__8wekyb3d8bbwe                10.0.23012.0                            
+Microsoft Engagement Framework                                  MSIX\Microsoft.Services.Store.Engagement_10.0.23012.0_x86__8wekyb3d8bbwe                10.0.23012.0                            
+Microsoft Family                                                MSIX\MicrosoftCorporationII.MicrosoftFamily_0.2.40.0_arm64__8wekyb3d8bbwe               0.2.40.0                                
+Microsoft Fotos                                                 MSIX\Microsoft.Windows.Photos_2026.11090.22001.0_arm64__8wekyb3d8bbwe                   2026.11090.22001.0                      
+Microsoft GameInput                                             Microsoft.GameInput                                                                     4.1.315.0                               winget
+Microsoft Ink Handwriting Recognition (de-DE)                   MSIX\Microsoft.Ink.Handwriting.Main.de-DE.1.0_0.1377.316.0_arm64__8wekyb3d8bbwe         0.1377.316.0                            
+Microsoft Journal                                               MSIX\Microsoft.MicrosoftJournal_1.25336.1113.0_arm64__8wekyb3d8bbwe                     1.25336.1113.0                          
+Microsoft OneDrive                                              Microsoft.OneDrive                                                                      26.212.1029.0006                        winget
+Microsoft OneNote - de-de                                       ARP\Machine\Arm64\OneNoteFreeRetail - de-de                                             16.0.20625.20108                        
+Microsoft Store                                                 MSIX\Microsoft.WindowsStore_22610.1401.10.0_arm64__8wekyb3d8bbwe                        22610.1401.10.0                         
+Microsoft Sudoku                                                MSIX\Microsoft.MicrosoftSudoku_2.13.10222.0_x64__8wekyb3d8bbwe                          2.13.10222.0                            
+Microsoft Teams                                                 Microsoft.Teams                                                                         26304.1207.5384.858                     winget
+Microsoft Teams Meeting Add-in for Microsoft Office             ARP\Machine\Arm64\{A7AB73A3-CB10-4AA5-9D38-6AEFFBDE4C91}                                1.25.24601                              
+Microsoft To Do                                                 MSIX\Microsoft.Todos_2.179.8901.0_arm64__8wekyb3d8bbwe                                  2.179.8901.0                            
+Microsoft Visual C++ 2008 Redistributable - x64 9.0.30729.4148  ARP\Machine\Arm64\{4B6C7001-C7D6-3710-913E-5BC23FCE91E6}                                9.0.30729.4148                          
+Microsoft Visual C++ 2012 Redistributable (x64) - 11.0.61030    Microsoft.VCRedist.2012.x64                                                             11.0.61030.0                            winget
+Microsoft Visual C++ 2012 Redistributable (x86) - 11.0.61030    Microsoft.VCRedist.2012.x86                                                             11.0.61030.0                            winget
+Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40664    Microsoft.VCRedist.2013.x64                                                             12.0.40664.0                            winget
+Microsoft Visual C++ 2013 Redistributable (x86) - 12.0.40664    Microsoft.VCRedist.2013.x86                                                             12.0.40664.0                            winget
+Microsoft Visual C++ 2013 UWP Desktop Runtime Package           MSIX\Microsoft.VCLibs.120.00.UWPDesktop_12.0.40653.0_x64__8wekyb3d8bbwe                 12.0.40653.0                            
+Microsoft Visual C++ 2013 UWP Desktop Runtime Package           MSIX\Microsoft.VCLibs.120.00.UWPDesktop_12.0.40653.0_x86__8wekyb3d8bbwe                 12.0.40653.0                            
+Microsoft Visual C++ 2015 UWP Desktop Runtime Package           Microsoft.VCLibs.Desktop.14                                                             14.0.33728.0                            winget
+Microsoft Visual C++ 2015 UWP Desktop Runtime Package           Microsoft.VCLibs.Desktop.14                                                             14.0.33728.0                            winget
+Microsoft Visual C++ 2015 UWP Desktop Runtime Package           Microsoft.VCLibs.Desktop.14                                                             14.0.33728.0                            winget
+Microsoft Visual C++ 2015 UWP Runtime Package                   Microsoft.VCLibs.14                                                                     14.0.33519.0                            winget
+Microsoft Visual C++ 2015 UWP Runtime Package                   Microsoft.VCLibs.14                                                                     14.0.33519.0                            winget
+Microsoft Visual C++ 2015 UWP Runtime Package                   Microsoft.VCLibs.14                                                                     14.0.33519.0                            winget
+Microsoft Visual C++ 2022 Redistributable (Arm64) - 14.51.36247 Microsoft.VCRedist.2015+.arm64                                                          14.51.36247.0           14.52.37029.0   winget
+Microsoft Visual C++ Runtime Package                            Microsoft.VCLibs.12                                                                     12.0.21005.1                            winget
+Microsoft Visual C++ Runtime Package                            Microsoft.VCLibs.12                                                                     12.0.21005.1                            winget
+Microsoft Visual C++ v14 Redistributable (x64) - 14.51.36247    Microsoft.VCRedist.2015+.x64                                                            14.51.36247.0           14.52.37029.0   winget
+Microsoft Visual C++ v14 Redistributable (x86) - 14.51.36247    Microsoft.VCRedist.2015+.x86                                                            14.51.36247.0           14.52.37029.0   winget
+Microsoft Visual Studio Code (User)                             Microsoft.VisualStudioCode                                                              1.146.0                 1.148.0         winget
+Microsoft Visual Studio Installer                               ARP\Machine\Arm64\{6F320B93-EE3C-4826-85E0-ADF79F8D4C61}                                4.12.34.54489                           
+Microsoft Whiteboard                                            MSIX\Microsoft.Whiteboard_53.20111.128.0_arm64__8wekyb3d8bbwe                           53.20111.128.0                          
+Microsoft Windows Desktop Runtime 10.0.14 (x64)                 Microsoft.DotNet.DesktopRuntime.10                                                      10.0.14                 10.0.15         winget
+Microsoft XNA Framework Redistributable 4.0 Refresh             Microsoft.XNARedist                                                                     4.0.30901.0                             winget
+Microsoft-Kurznotizen                                           MSIX\Microsoft.MicrosoftStickyNotes_6.1.4.0_arm64__8wekyb3d8bbwe                        6.1.4.0                                 
+Microsoft.Office.ActionsServer                                  MSIX\Microsoft.Office.ActionsServer_16.0.20625.20108_neutral__8wekyb3d8bbwe             16.0.20625.20108                        
+Microsoft.UI.Xaml.2.7                                           Microsoft.UI.Xaml.2.7                                                                   7.2409.9001.0                           winget
+Microsoft.UI.Xaml.2.7                                           Microsoft.UI.Xaml.2.7                                                                   7.2409.9001.0                           winget
+Microsoft.UI.Xaml.2.7                                           Microsoft.UI.Xaml.2.7                                                                   7.2409.9001.0                           winget
+Microsoft.UI.Xaml.2.8                                           Microsoft.UI.Xaml.2.8                                                                   8.2511.26001.0                          winget
+Microsoft.UI.Xaml.2.8                                           Microsoft.UI.Xaml.2.8                                                                   8.2501.31001.0                          winget
+Microsoft.UI.Xaml.2.8                                           Microsoft.UI.Xaml.2.8                                                                   8.2501.31001.0                          winget
+Mobile Geräte                                                   MSIX\MicrosoftWindows.CrossDevice_1.26101.77.0_arm64__cw5n1h2txyewy                     1.26101.77.0                            
+Moonlight Game Streaming Client                                 MoonlightGameStreamingProject.Moonlight                                                 6.2.0.0                                 winget
+Mozilla Thunderbird ESR                                         MSIX\MozillaThunderbird.MZLA_153.7.0.0_x64__h5892qc0xkpca                               153.7.0.0                               
+MPEG-2-Videoerweiterung                                         MSIX\Microsoft.MPEG2VideoExtension_1.2.32.0_arm64__8wekyb3d8bbwe                        1.2.32.0                                
+MSN Wetter                                                      MSIX\Microsoft.BingWeather_4.54.63045.0_arm64__8wekyb3d8bbwe                            4.54.63045.0                            
+Nachrichten                                                     MSIX\Microsoft.BingNews_4.56.21872.0_arm64__8wekyb3d8bbwe                               4.56.21872.0                            
+Node.js                                                         OpenJS.NodeJS.LTS                                                                       26.13.0                 26.13.1         winget
+NonCompliant Image Search Session                               MSIX\WindowsWorkload.ImageSearch.Qnn.2_1.2511.1196.0_arm64__8wekyb3d8bbwe               1.2511.1196.0                           
+NonCompliant Image Text Search Session                          MSIX\WindowsWorkload.ImageTextSearch.Qnn.2_1.2511.1196.0_arm64__8wekyb3d8bbwe           1.2511.1196.0                           
+NotebookLM                                                      ARP\User\Arm64\34c3c7e16f9a0eed031a5807782b7942                                         1.0                                     
+OBS Studio                                                      OBSProject.OBSStudio                                                                    33.0.0                  33.0.3          winget
+Obsidian                                                        Obsidian.Obsidian                                                                       1.15.0                  1.15.1          winget
+OfficePushNotificationsUtility                                  MSIX\Microsoft.OfficePushNotificationUtility_16.0.20625.20108_neutral__8wekyb3d8bbwe    16.0.20625.20108                        
+OneDrive                                                        MSIX\Microsoft.OneDriveSync_26212.1029.6.0_neutral__8wekyb3d8bbwe                       26212.1029.6.0                          
+OneNote Virtual Printer                                         MSIX\Microsoft.Office.OneNoteVirtualPrinter_1.0.0.0_arm64__8wekyb3d8bbwe                1.0.0.0                                 
+OnnxRuntime                                                     MSIX\WindowsWorkload.OnnxRuntime.Qnn.10.5_1.2602.1451.0_arm64__8wekyb3d8bbwe            1.2602.1451.0                           
+OnnxRuntime                                                     MSIX\WindowsWorkload.OnnxRuntime.Qnn.9.3_1.2601.1252.0_arm64__8wekyb3d8bbwe             1.2601.1252.0                           
+OpenCLTM, OpenGL® und Vulkan® Compatibility Pack                Microsoft.OpenCLGLVulkanCompatibilityPack                                               1.2608.3.0                              winget
+OpenSCAD (remove only)                                          OpenSCAD.OpenSCAD                                                                       2021.01                                 winget
+Oracle VirtualBox 7.2.22                                        Oracle.VirtualBox                                                                       7.2.22                                  winget
+Outlook for Windows                                             Microsoft.Outlook                                                                       1.2026.929.200          1.2026.1026.100 winget
+Paint                                                           MSIX\Microsoft.Paint_11.2609.441.0_arm64__8wekyb3d8bbwe                                 11.2609.441.0                           
+Paradox Launcher v2                                             ParadoxInteractive.ParadoxLauncher                                                      2.3.0                                   winget
+PdfCraft                                                        ArtCraft.PdfCraft                                                                       0.18.2                  0.19.0          winget
+PDFgear 2.1.20                                                  PDFgear.PDFgear                                                                         2.1.20                                  winget
+PDFgear 3.0.1 (64 Bit)                                          PDFgear.PDFgear                                                                         3.0.1                                   winget
+PhotoCraft                                                      ArtCraft.PhotoCraft                                                                     0.20.2                  0.23.1          winget
+Power Automate                                                  MSIX\Microsoft.PowerAutomateDesktop_1.0.2164.0_x64__8wekyb3d8bbwe                       1.0.2164.0                              
+PSOnnxRuntime                                                   MSIX\WindowsWorkload.PSOnnxRuntime.Qnn.3.2_1.2506.707.0_arm64__8wekyb3d8bbwe            1.2506.707.0                            
+PSOnnxRuntime                                                   MSIX\WindowsWorkload.PSOnnxRuntime.Qnn.3.5_1.2508.888.0_arm64__8wekyb3d8bbwe            1.2508.888.0                            
+PSOnnxRuntime                                                   MSIX\WindowsWorkload.PSOnnxRuntime.Qnn.3.7_1.2509.1022.0_arm64__8wekyb3d8bbwe           1.2509.1022.0                           
+PSOnnxRuntime                                                   MSIX\WindowsWorkload.PSOnnxRuntime.Qnn.4.1_1.2511.1196.0_arm64__8wekyb3d8bbwe           1.2511.1196.0                           
+PSOnnxRuntime                                                   MSIX\WindowsWorkload.PSOnnxRuntime.Qnn.4.2_1.2601.1252.0_arm64__8wekyb3d8bbwe           1.2601.1252.0                           
+PSOnnxRuntime                                                   MSIX\WindowsWorkload.PSOnnxRuntime.Qnn.4.3_1.2604.498.0_arm64__8wekyb3d8bbwe            1.2604.498.0                            
+PSOnnxRuntime                                                   MSIX\WindowsWorkload.PSOnnxRuntime.Qnn.5.0_1.2605.851.0_arm64__8wekyb3d8bbwe            1.2605.851.0                            
+PSOnnxRuntime                                                   MSIX\WindowsWorkload.PSOnnxRuntime.Qnn.5.2_1.2607.837.0_arm64__8wekyb3d8bbwe            1.2607.837.0                            
+PSTokenizer                                                     MSIX\WindowsWorkload.PSTokenizer.Qnn.2.7_1.2610.1069.0_arm64__8wekyb3d8bbwe             1.2610.1069.0                           
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Data.3.2_1.2506.707.0_arm64__8wekyb3d8bbwe       1.2506.707.0                            
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Data.3.5_1.2508.888.0_arm64__8wekyb3d8bbwe       1.2508.888.0                            
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Data.3.7_1.2509.1022.0_arm64__8wekyb3d8bbwe      1.2509.1022.0                           
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Data.4.1_1.2511.1196.0_arm64__8wekyb3d8bbwe      1.2511.1196.0                           
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Data.5.2_1.2607.837.0_arm64__8wekyb3d8bbwe       1.2607.837.0                            
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Data.7.0_1.2610.1050.0_arm64__8wekyb3d8bbwe      1.2610.1050.0                           
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Qnn.3.2_1.2506.707.0_arm64__8wekyb3d8bbwe        1.2506.707.0                            
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Qnn.3.5_1.2508.888.0_arm64__8wekyb3d8bbwe        1.2508.888.0                            
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Qnn.3.7_1.2509.1022.0_arm64__8wekyb3d8bbwe       1.2509.1022.0                           
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Qnn.4.1_1.2511.1196.0_arm64__8wekyb3d8bbwe       1.2511.1196.0                           
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Qnn.4.2_1.2601.1252.0_arm64__8wekyb3d8bbwe       1.2601.1252.0                           
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Qnn.4.3_1.2604.511.0_arm64__8wekyb3d8bbwe        1.2604.511.0                            
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Qnn.5.0_1.2605.851.0_arm64__8wekyb3d8bbwe        1.2605.851.0                            
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Qnn.5.2_1.2608.951.0_arm64__8wekyb3d8bbwe        1.2608.951.0                            
+PSTokenizerShared                                               MSIX\WindowsWorkload.PSTokenizerShared.Qnn.7.0_1.2610.1050.0_arm64__8wekyb3d8bbwe       1.2610.1050.0                           
+PyCharm                                                         ARP\User\Arm64\JetBrains Toolbox (PyCharm-P) a9c46ed8-3a2c-4bc7-8ddf-fa8c04d7db26       2026.2.3                                
+Python 3.13                                                     MSIX\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0                3.13.3824.0                             
+Python 3.14.0 (64-bit)                                          Python.Python.3.14                                                                      3.14.0                                  winget
+Python 3.14.10 (ARM64)                                          Python.Python.3.14                                                                      3.14.10                                 winget
+Python Launcher                                                 Python.Launcher                                                                         < 3.15.2                3.15.2          winget
+QIDIStudio                                                      ARP\Machine\X86\QIDIStudio                                                              02.07.02.73                             
+Query BlockList Session                                         MSIX\WindowsWorkload.QueryBlockList.1_1.2508.888.0_arm64__8wekyb3d8bbwe                 1.2508.888.0                            
+Query Processor Session                                         MSIX\WindowsWorkload.QueryProcessor.Data.1_1.7.817.0_arm64__8wekyb3d8bbwe               1.7.817.0                               
+Query Processor Session                                         MSIX\WindowsWorkload.QueryProcessor.Qnn.1_1.2508.888.0_arm64__8wekyb3d8bbwe             1.2508.888.0                            
+Raspberry Pi Imager                                             RaspberryPiFoundation.RaspberryPiImager                                                 v2.0.8                                  winget
+Raw-Bilderweiterung                                             MSIX\Microsoft.RawImageExtension_2.5.42.0_arm64__8wekyb3d8bbwe                          2.5.42.0                                
+Rufus                                                           Rufus.Rufus                                                                             4.15                    4.16            winget
+Schnellhilfe                                                    MSIX\MicrosoftCorporationII.QuickAssist_2.0.61.0_arm64__8wekyb3d8bbwe                   2.0.61.0                                
+Screen Region Detection Session                                 MSIX\WindowsWorkload.ScrRegDetection.Data.1_1.2508.879.0_arm64__8wekyb3d8bbwe           1.2508.879.0                            
+Screen Region Detection Session                                 MSIX\WindowsWorkload.ScrRegDetection.Qnn.1_1.2508.888.0_arm64__8wekyb3d8bbwe            1.2508.888.0                            
+Semantic Text Session                                           MSIX\WindowsWorkload.SemanticText.Data.1_1.7.817.0_arm64__8wekyb3d8bbwe                 1.7.817.0                               
+Semantic Text Session                                           MSIX\WindowsWorkload.SemanticText.Qnn.1_1.2508.888.0_arm64__8wekyb3d8bbwe               1.2508.888.0                            
+SessionManager                                                  MSIX\WindowsWorkload.SessionManager.1_1.2610.1069.0_arm64__8wekyb3d8bbwe                1.2610.1069.0                           
+Settings Model Session                                          MSIX\WindowsWorkload.SettingsModel.Data.1_1.2508.893.0_arm64__8wekyb3d8bbwe             1.2508.893.0                            
+Settings Model Session                                          MSIX\WindowsWorkload.SettingsModel.Qnn.1_1.2508.906.0_arm64__8wekyb3d8bbwe              1.2508.906.0                            
+Simple Mahjong                                                  MSIX\26720RandomSaladGamesLLC.SimpleMahjong_6.5.45.0_arm64__kx24dqmazqk8j               6.5.45.0                                
+Smartphone-Link                                                 MSIX\Microsoft.YourPhone_1.26101.118.0_arm64__8wekyb3d8bbwe                             1.26101.118.0                           
+Snipping Tool                                                   MSIX\Microsoft.ScreenSketch_11.2609.15.0_arm64__8wekyb3d8bbwe                           11.2609.15.0                            
+SoundCraft                                                      ArtCraft.SoundCraft                                                                     0.17.1                  0.20.1          winget
+Speech Pack - German (Germany)                                  MSIX\MicrosoftWindows.Speech.de-DE.1_1.0.13.0_x64__cw5n1h2txyewy                        1.0.13.0                                
+Stardew Valley                                                  ARP\Machine\Arm64\Steam App 413150                                                      Unknown                                 
+Start Experiences-App                                           MSIX\Microsoft.StartExperiencesApp_1.398.4.0_arm64__8wekyb3d8bbwe                       1.398.4.0                               
+Steam                                                           Valve.Steam                                                                             2.10.91.91                              winget
+Sudoku                                                          MSIX\ReflectionIT.SudokuPhoneGame_3.11.1.0_arm64__h3qw2m3pefnrp                         3.11.1.0                                
+Surface                                                         Microsoft.SurfaceApp                                                                    76.11112.112.0                          winget
+Surface Management Extension                                    MSIX\Microsoft.SurfaceAppProxy_5.102.139.0_arm64__8wekyb3d8bbwe                         5.102.139.0                             
+Syncthing                                                       Syncthing.Syncthing                                                                     2.1.7                                   winget
+TeamViewer                                                      TeamViewer.TeamViewer                                                                   15.83.7                                 winget
+Text Recognition Session                                        MSIX\WindowsWorkload.TextRecognition.Qnn.1_1.2508.888.0_arm64__8wekyb3d8bbwe            1.2508.888.0                            
+UGREEN NAS                                                      ARP\Machine\Arm64\7cc7b49e-2458-507b-b5cc-e3838cf64a0b                                  1.21.0                                  
+UniFi Endpoint                                                  Ubiquiti.IdentityDesktop.Endpoint                                                       3.7.6                                   winget
+UUP                                                             MSIX\WindowsWorkload.Data.Analysis.Qnn.1_1.2610.1063.0_arm64__8wekyb3d8bbwe             1.2610.1063.0                           
+UUP                                                             MSIX\WindowsWorkload.Data.ContentExtraction.Qnn.1_1.2610.1063.0_arm64__8wekyb3d8bbwe    1.2610.1063.0                           
+UUP                                                             MSIX\WindowsWorkload.Data.ImageSearch.Qnn.1_1.2610.1063.0_arm64__8wekyb3d8bbwe          1.2610.1063.0                           
+UUP                                                             MSIX\WindowsWorkload.Data.SettingsModel.Qnn.1_1.2610.1063.0_arm64__8wekyb3d8bbwe        1.2610.1063.0                           
+uv                                                              astral-sh.uv                                                                            0.13.7                  0.13.10         winget
+VectorCraft                                                     ArtCraft.VectorCraft                                                                    0.21.1                  0.24.1          winget
+Verbesserungen an der Windows-Anwendungskompatibilität          MSIX\Microsoft.ApplicationCompatibilityEnhancements_1.2511.9.0_arm64__8wekyb3d8bbwe     1.2511.9.0                              
+Visual Studio Build Tools 2022                                  Microsoft.VisualStudio.2022.BuildTools                                                  17.14.45                                winget
+Visual Studio Code                                              MSIX\Microsoft.VisualStudioCode_1.0.146.0_neutral__8wekyb3d8bbwe                        1.0.146.0                               
+VLC media player                                                VideoLAN.VLC                                                                            3.0.24.0                                winget
+VoiceStudio 0.5.8                                               ARP\User\Arm64\b71927bd-e2a8-55a5-bfca-85e92ffecdd7                                     0.5.8                                   
+VP9-Videoerweiterungen                                          MSIX\Microsoft.VP9VideoExtensions_1.2.20.0_arm64__8wekyb3d8bbwe                         1.2.20.0                                
+vs_CoreEditorFonts                                              ARP\Machine\X86\{1851460E-0E63-4117-B5BA-25A2F045801B}                                  17.7.40001                              
+Webmedienerweiterungen                                          MSIX\Microsoft.WebMediaExtensions_2.1.51.0_arm64__8wekyb3d8bbwe                         2.1.51.0                                
+WebP-Bilderweiterung                                            MSIX\Microsoft.WebpImageExtension_1.2.47.0_arm64__8wekyb3d8bbwe                         1.2.47.0                                
+WhatsApp                                                        MSIX\5319275A.WhatsAppDesktop_2.2645.101.0_arm64__cv1g1gvanyjgm                         2.2645.101.0                            
+Widgets Platform Runtime                                        MSIX\Microsoft.WidgetsPlatformRuntime_1.6.19.0_arm64__8wekyb3d8bbwe                     1.6.19.0                                
+WinAppRuntime.Main.1.5                                          MSIX\MicrosoftCorporationII.WinAppRuntime.Main.1.5_5001.373.1736.0_x64__8wekyb3d8bbwe   5001.373.1736.0                         
+WinAppRuntime.Main.1.8                                          MSIX\MicrosoftCorporationII.WinAppRuntime.Main.1.8_8000.994.2142.0_arm64__8wekyb3d8bbwe 8000.994.2142.0                         
+WinAppRuntime.Main.2                                            MSIX\MicrosoftCorporationII.WinAppRuntime.Main.2_2.7.0.0_arm64__8wekyb3d8bbwe           2.7.0.0                                 
+WinAppRuntime.Singleton                                         MSIX\MicrosoftCorporationII.WinAppRuntime.Singleton_8002.6.5.0_arm64__8wekyb3d8bbwe     8002.6.5.0                              
+Windows Advanced Settings                                       MSIX\Microsoft.Windows.DevHome_0.2101.858.0_arm64__8wekyb3d8bbwe                        0.2101.858.0                            
+Windows App                                                     Microsoft.WindowsApp                                                                    2.0.1601.0                              winget
+Windows Medienwiedergabe                                        MSIX\Microsoft.ZuneMusic_11.2609.11.0_arm64__8wekyb3d8bbwe                              11.2609.11.0                            
+Windows ML Runtime Qualcomm QNN Execution Provider 1.8          MSIX\WindowsWorkload.EP.Qualcomm.QNN.1.8_1.8.41.0_arm64__8wekyb3d8bbwe                  1.8.41.0                                
+Windows ML Runtime Qualcomm QNN Execution Provider 1.8          MSIX\WindowsWorkload.EP.Qualcomm.QNN.Framework.1.8_1.8.46.0_arm64__8wekyb3d8bbwe        1.8.46.0                                
+Windows Package Manager Source (winget) V2                      MSIX\Microsoft.Winget.Source_2026.1126.1523.41_neutral__8wekyb3d8bbwe                   2026.1126.1523.41                       
+Windows SDK AddOn                                               ARP\Machine\X86\{25857977-2CF7-4941-8C70-A1EB1FC71402}                                  10.1.0.0                                
+Windows Software Development Kit - Windows 10.0.26100.9457      ARP\Machine\X86\{45e335f3-c807-43b8-9ed1-43666cfcf939}                                  10.1.26100.9457                         
+Windows Web Experience Pack                                     MSIX\MicrosoftWindows.Client.WebExperience_526.28801.60.0_arm64__cw5n1h2txyewy          526.28801.60.0                          
+Windows-Audiorekorder                                           MSIX\Microsoft.WindowsSoundRecorder_11.2607.1.0_arm64__8wekyb3d8bbwe                    11.2607.1.0                             
+Windows-Editor                                                  MSIX\Microsoft.WindowsNotepad_11.2609.11.0_arm64__8wekyb3d8bbwe                         11.2609.11.0                            
+Windows-Kamera                                                  MSIX\Microsoft.WindowsCamera_2026.2608.1.0_arm64__8wekyb3d8bbwe                         2026.2608.1.0                           
+Windows-Rechner                                                 MSIX\Microsoft.WindowsCalculator_11.2607.0.0_arm64__8wekyb3d8bbwe                       11.2607.0.0                             
+Windows-Sicherheit                                              MSIX\Microsoft.SecHealthUI_1000.29680.1000.0_arm64__8wekyb3d8bbwe                       1000.29680.1000.0                       
+Windows-Subsystem für Linux                                     Microsoft.WSL                                                                           2.7.14.0                3.0.5           winget
+Windows-Terminal                                                Microsoft.WindowsTerminal                                                               1.25.3131.0                             winget
+Windows-Uhr                                                     MSIX\Microsoft.WindowsAlarms_1.1.192.0_arm64__8wekyb3d8bbwe                             1.1.192.0                               
+WindowsAppRuntime.1.1                                           Microsoft.WindowsAppRuntime.1.1                                                         1.1.5                                   winget
+WindowsAppRuntime.1.1                                           Microsoft.WindowsAppRuntime.1.1                                                         1.1.5                                   winget
+WindowsAppRuntime.1.1                                           Microsoft.WindowsAppRuntime.1.1                                                         1.1.5                                   winget
+WindowsAppRuntime.1.5                                           Microsoft.WindowsAppRuntime.1.5                                                         1.5.9                                   winget
+WindowsAppRuntime.1.5                                           Microsoft.WindowsAppRuntime.1.5                                                         1.5.9                                   winget
+WindowsAppRuntime.1.5                                           Microsoft.WindowsAppRuntime.1.5                                                         1.5.9                                   winget
+WindowsAppRuntime.1.6                                           Microsoft.WindowsAppRuntime.1.6                                                         1.6.9                                   winget
+WindowsAppRuntime.1.6                                           Microsoft.WindowsAppRuntime.1.6                                                         1.6.9                                   winget
+WindowsAppRuntime.1.6                                           Microsoft.WindowsAppRuntime.1.6                                                         1.6.9                                   winget
+WindowsAppRuntime.1.7                                           Microsoft.WindowsAppRuntime.1.7                                                         1.7.9                                   winget
+WindowsAppRuntime.1.7                                           Microsoft.WindowsAppRuntime.1.7                                                         1.7.9                                   winget
+WindowsAppRuntime.1.7                                           Microsoft.WindowsAppRuntime.1.7                                                         1.7.9                                   winget
+WindowsAppRuntime.1.8                                           Microsoft.WindowsAppRuntime.1.8                                                         > 1.8.10                                winget
+WindowsAppRuntime.1.8                                           Microsoft.WindowsAppRuntime.1.8                                                         > 1.8.10                                winget
+WindowsAppRuntime.1.8                                           Microsoft.WindowsAppRuntime.1.8                                                         > 1.8.10                                winget
+WindowsAppRuntime.2                                             Microsoft.WindowsAppRuntime.2                                                           2.7.0.0                                 winget
+WindowsAppRuntime.2                                             Microsoft.WindowsAppRuntime.2                                                           2.7.0.0                                 winget
+WindowsAppRuntime.2                                             Microsoft.WindowsAppRuntime.2                                                           2.7.0.0                                 winget
+WindowsAppRuntime.2                                             Microsoft.WindowsAppRuntime.2                                                           2.6.5.0                                 winget
+WindowsAppRuntime.2                                             Microsoft.WindowsAppRuntime.2                                                           2.6.4.0                                 winget
+WindowsAppRuntime.2                                             Microsoft.WindowsAppRuntime.2                                                           2.5.1.0                                 winget
+WindowsWorkload.Manager                                         MSIX\WindowsWorkload.Manager.1_1.2511.1196.0_arm64__8wekyb3d8bbwe                       1.2511.1196.0                           
+WinMLShared                                                     MSIX\WindowsWorkload.WinMLShared.4.2_1.2602.1445.0_arm64__8wekyb3d8bbwe                 1.2602.1445.0                           
+WinMLShared                                                     MSIX\WindowsWorkload.WinMLShared.4.3_1.2604.498.0_arm64__8wekyb3d8bbwe                  1.2604.498.0                            
+WinMLShared                                                     MSIX\WindowsWorkload.WinMLShared.5.0_1.2605.851.0_arm64__8wekyb3d8bbwe                  1.2605.851.0                            
+WinMLShared                                                     MSIX\WindowsWorkload.WinMLShared.5.2_1.2608.951.0_arm64__8wekyb3d8bbwe                  1.2608.951.0                            
+WinMLShared                                                     MSIX\WindowsWorkload.WinMLShared.7.0_1.2610.1050.0_arm64__8wekyb3d8bbwe                 1.2610.1050.0                           
+WinRAR                                                          MSIX\WinRAR.ShellExtension_1.0.0.2_x64__d9ma7nkbkv4rp                                   1.0.0.2                                 
+WinRAR 7.23 (64-Bit)                                            RARLab.WinRAR                                                                           7.23.0                                  winget
+WinSCP 6.5.6                                                    ARP\User\Arm64\winscp3_is1                                                              6.5.6                                   
+Wintoys                                                         MSIX\11413PtruceanBogdan.Wintoys_3.0.22.0_arm64__ankwhmsh70gj6                          3.0.22.0                                
+Wondershare Helper Compact 2.6.0                                ARP\Machine\X86\{5363CE84-5F09-48A1-8B6C-6BB590FFEDF2}_is1                              2.6.0                                   
+WordCraft                                                       ArtCraft.WordCraft                                                                      0.15.2                  0.19.1          winget
+XBOX                                                            MSIX\Microsoft.GamingApp_2612.1001.25.0_arm64__8wekyb3d8bbwe                            2612.1001.25.0                          
+Xbox Identity Provider                                          MSIX\Microsoft.XboxIdentityProvider_12.130.16001.0_arm64__8wekyb3d8bbwe                 12.130.16001.0                          
+Xbox TCUI                                                       MSIX\Microsoft.Xbox.TCUI_1.24.10001.0_x64__8wekyb3d8bbwe                                1.24.10001.0                            
+Zoom Workplace                                                  XP99J3KP4XZ4VV                                                                          7.1.9 (48550)                           msstore
+Zotero                                                          DigitalScholar.Zotero                                                                   10.0.8                                  winget

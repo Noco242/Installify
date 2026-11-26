@@ -1,0 +1,22 @@
+[package]
+name = "installify-core"
+version = "0.1.0"
+edition = "2024"
+description = "Paketquellen, Parser und Warteschlange für Installify"
+license = "MIT"
+
+# Windows hält Programme mit "install" im Dateinamen für Installer und verlangt
+# Adminrechte (Fehler 740). Deshalb heißt die Bibliothek (und ihre Test-Binaries) anders.
+[lib]
+name = "appcore"
+
+[dependencies]
+regex = "1.13.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["process", "io-util", "rt", "macros", "sync", "time"] }
+unicode-width = "0.2.3"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }

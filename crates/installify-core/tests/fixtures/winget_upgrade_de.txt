@@ -1,0 +1,34 @@
+﻿Name                                                            ID                                 Version                 Verfügbar       Quelle
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Air                                                             JetBrains.Air.Preview              262.1037 Public Preview 262.1102.13     winget
+Android SDK Platform-Tools                                      Google.PlatformTools               37.0.2                  37.0.3          winget
+CADCraft                                                        ArtCraft.CadCraft                  0.17.1                  0.20.1          winget
+Craft Anything                                                  ArtCraft.CraftAnything             0.4.0                   0.6.1           winget
+DeckCraft                                                       ArtCraft.DeckCraft                 0.15.1                  0.18.1          winget
+EffectCraft                                                     ArtCraft.EffectCraft               0.21.1                  0.25.1          winget
+FFmpeg                                                          Gyan.FFmpeg                        9.0.2                   9.1             winget
+GitHub CLI                                                      GitHub.cli                         2.104.0                 2.106.0         winget
+Google Chrome                                                   Google.Chrome.EXE                  158.0.8127.38           158.0.8127.89   winget
+GridCraft                                                       ArtCraft.GridCraft                 0.16.1                  0.19.1          winget
+Java 8 Update 511 (64-bit)                                      Oracle.JavaRuntimeEnvironment      8.0.5110.32             8.0.5130.4      winget
+LM Studio 0.4.27+2                                              ElementLabs.LMStudio               0.4.27+2                0.4.29+2        winget
+LocalSend Version 1.18.2                                        LocalSend.LocalSend                1.18.2                  1.19.0          winget
+Microsoft Visual C++ 2022 Redistributable (Arm64) - 14.51.36247 Microsoft.VCRedist.2015+.arm64     14.51.36247.0           14.52.37029.0   winget
+Microsoft Visual C++ v14 Redistributable (x64) - 14.51.36247    Microsoft.VCRedist.2015+.x64       14.51.36247.0           14.52.37029.0   winget
+Microsoft Visual C++ v14 Redistributable (x86) - 14.51.36247    Microsoft.VCRedist.2015+.x86       14.51.36247.0           14.52.37029.0   winget
+Microsoft Visual Studio Code (User)                             Microsoft.VisualStudioCode         1.146.0                 1.148.0         winget
+Microsoft Windows Desktop Runtime 10.0.14 (x64)                 Microsoft.DotNet.DesktopRuntime.10 10.0.14                 10.0.15         winget
+Node.js                                                         OpenJS.NodeJS.LTS                  26.13.0                 26.13.1         winget
+OBS Studio                                                      OBSProject.OBSStudio               33.0.0                  33.0.3          winget
+Obsidian                                                        Obsidian.Obsidian                  1.15.0                  1.15.1          winget
+Outlook for Windows                                             Microsoft.Outlook                  1.2026.929.200          1.2026.1026.100 winget
+PdfCraft                                                        ArtCraft.PdfCraft                  0.18.2                  0.19.0          winget
+PhotoCraft                                                      ArtCraft.PhotoCraft                0.20.2                  0.23.1          winget
+Python Launcher                                                 Python.Launcher                    < 3.15.2                3.15.2          winget
+Rufus                                                           Rufus.Rufus                        4.15                    4.16            winget
+SoundCraft                                                      ArtCraft.SoundCraft                0.17.1                  0.20.1          winget
+uv                                                              astral-sh.uv                       0.13.7                  0.13.10         winget
+VectorCraft                                                     ArtCraft.VectorCraft               0.21.1                  0.24.1          winget
+Windows-Subsystem für Linux                                     Microsoft.WSL                      2.7.14.0                3.0.5           winget
+WordCraft                                                       ArtCraft.WordCraft                 0.15.2                  0.19.1          winget
+31 Aktualisierungen verfügbar.

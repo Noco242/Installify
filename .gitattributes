@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+# Echte winget-Ausgaben (teils UTF-16) unverändert lassen.
+crates/installify-core/tests/fixtures/** -text
+*.png binary
+*.ico binary
+*.icns binary

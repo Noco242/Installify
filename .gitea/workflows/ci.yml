@@ -81,7 +81,9 @@ jobs:
         run: |
           SUDO=$(command -v sudo || true)
           $SUDO apt-get update
-          $SUDO apt-get install -y --no-install-recommends nsis lld llvm clang
+          # libayatana-appindicator: Das Tauri-CLI prüft wegen des Tray-Icons auf dem
+          # Build-Rechner danach, auch wenn für Windows gebaut wird.
+          $SUDO apt-get install -y --no-install-recommends nsis lld llvm clang pkg-config libayatana-appindicator3-dev
 
       - name: cargo-xwin installieren
         run: cargo install --locked cargo-xwin

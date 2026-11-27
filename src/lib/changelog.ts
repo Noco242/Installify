@@ -9,6 +9,19 @@ export interface ReleaseNotes {
 
 export const CHANGELOG: ReleaseNotes[] = [
   {
+    version: "0.3.0",
+    de: [
+      "Neues Plugin für Logi Options+: „Installify öffnen“, „Nach Updates suchen“ und „Alle Updates installieren“ liegen im Actions Ring oder auf einer Maustaste. Die MX Master 4 meldet per Vibration, wenn Updates fertig sind, fehlschlagen oder neue gefunden wurden. Download am Release auf Gitea.",
+      "Andere Programme können Installify jetzt fernsteuern (lokal und nur für den eigenen Benutzer), z. B. per installify.exe --install-updates.",
+      "Die Updates-Seite zeigt an, wenn Installify im Hintergrund nach Updates sucht.",
+    ],
+    en: [
+      "New Logi Options+ plugin: “Open Installify”, “Check for updates” and “Install all updates” on the Actions Ring or a mouse button. The MX Master 4 vibrates when updates finish, fail or new ones are found. Download it from the release on Gitea.",
+      "Other programs can now control Installify (locally and only for your own user), e.g. installify.exe --install-updates.",
+      "The updates page shows when Installify is checking for updates in the background.",
+    ],
+  },
+  {
     version: "0.2.0",
     de: [
       "Deutlich schnellere Suche: Ergebnisse erscheinen pro Quelle, sobald sie da sind. Scoop sucht jetzt in Millisekunden, Chocolatey über die Web-API.",

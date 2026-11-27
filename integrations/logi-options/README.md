@@ -63,15 +63,26 @@ auf einen Platz im Ring ziehen. Für eine Maustaste geht es genauso.
 
 **Entfernen:** `dotnet clean` löscht Build-Ordner und `.link`-Datei.
 
+## Herunterladen und installieren
+
+Die fertige Datei `Installify_<version>.lplug4` hängt am jeweiligen Installify-Release auf
+Gitea. Ein **Doppelklick** installiert sie: Logi Options+ öffnet `.lplug4`-Dateien mit
+`LogiPluginServiceTool.exe install-plugin`. Danach stehen die Aktionen unter
+*Alle Aktionen → Installierte Plugins → Installify*.
+
+Das Plugin braucht eine Installify-Version mit Fernsteuerung (nach 0.2.0).
+
 ## Paketieren (`.lplug4`)
 
 ```powershell
-dotnet build -c Release
 dotnet tool install --global LogiPluginTool   # einmalig
-logiplugintool pack ..\bin\Release\ ..\Installify_0.1.0.lplug4
-logiplugintool verify ..\Installify_0.1.0.lplug4
-logiplugintool install ..\Installify_0.1.0.lplug4
+powershell -ExecutionPolicy Bypass -File scripts\pack-logi-plugin.ps1              # baut, packt, prüft
+powershell -ExecutionPolicy Bypass -File scripts\pack-logi-plugin.ps1 -Tag v0.3.0  # und hängt es ans Release
 ```
+
+Das Paket landet in `integrations\logi-options\dist\`. Die CI kann das Plugin nicht bauen, weil
+`PluginApi.dll` nur mit Logi Options+ kommt. Deshalb wird es lokal gepackt und hochgeladen.
+Zum Hochladen nutzt das Skript denselben Gitea-Token wie `git push` (Git-Credential-Manager).
 
 ## Wie das Plugin mit Installify spricht
 

@@ -17,14 +17,19 @@ copyright: Copyright © 2026 Noah Beck
 pluginFolderWin: bin
 
 supportedDevices:
+    - ActionsRing
+    - MxCreativeKeypad
     - LoupedeckCtFamily
 
 pluginCapabilities:
+    - HasNoApplication
     # Wellenformen für die MX Master 4: events/extra/eventMapping.yaml
     - HasHapticMapping
 
 # Haptik gibt es ab Plugin API 6.2.1; mit .NET 10 gebaut ist 6.4 nötig.
 minimumLoupedeckVersion: 6.4
+
+icon256x256: Icon256x256.png
 
 license: MIT
 licenseUrl: https://opensource.org/licenses/MIT

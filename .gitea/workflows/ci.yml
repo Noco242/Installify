@@ -1,7 +1,8 @@
 # CI für Installify auf Gitea Actions (Runner: nas-runner, Linux).
 #
 # - test:    Rust-Kern (fmt, clippy, Tests) und Oberfläche (Typprüfung, Vitest)
-# - build:   Windows-Exe per Cross-Compile (cargo-xwin + NSIS) für x64 und ARM64
+# - build:   Windows-Exe per Cross-Compile (cargo-xwin + NSIS) für x64 und ARM64,
+#            nur bei Tags und manuellen Läufen (workflow_dispatch)
 # - release: bei einem Tag "v*" ein Gitea-Release mit Installer und portabler Exe
 #
 # Kein actions/cache und kein setup-node-Cache: Der Cache-Server des Runners ist aus
@@ -54,8 +55,9 @@ jobs:
 
   build:
     needs: test
-    # Nur für main, Tags und manuelle Läufe – der Build dauert auf dem NAS eine Weile.
-    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    # Nur für Tags und manuelle Läufe – der Build dauert auf dem NAS eine Weile. Bei einem
+    # Release-Push (main und Tag zusammen) würde main sonst denselben Commit noch einmal bauen.
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     strategy:
       # Nacheinander, damit das NAS (8 GB RAM) nicht zwei LTO-Builds gleichzeitig stemmen muss.

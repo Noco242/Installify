@@ -39,6 +39,8 @@ export interface Backend {
   onProvidersChanged(cb: (providers: ProviderInfo[]) => void): Promise<() => void>;
   /** Die Hintergrund-Prüfung hat neue Update-Infos. */
   onUpgradesChanged(cb: (upgrades: InstalledPackage[]) => void): Promise<() => void>;
+  /** Eine Hintergrund-Suche nach Updates (Tray, Logi-Plugin …) beginnt oder endet. */
+  onUpgradesChecking(cb: (checking: boolean) => void): Promise<() => void>;
 }
 
 export const isTauri = () => typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -70,6 +72,7 @@ async function createTauriBackend(): Promise<Backend> {
     onJobsChanged: (cb) => listen<Job[]>("jobs-changed", (e) => cb(e.payload)),
     onProvidersChanged: (cb) => listen<ProviderInfo[]>("providers-changed", (e) => cb(e.payload)),
     onUpgradesChanged: (cb) => listen<InstalledPackage[]>("upgrades-changed", (e) => cb(e.payload)),
+    onUpgradesChecking: (cb) => listen<boolean>("upgrades-checking", (e) => cb(e.payload)),
   };
 }
 

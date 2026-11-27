@@ -169,6 +169,7 @@ export function createMockBackend(opts: { delayMs?: number; stepMs?: number } = 
     },
     onProvidersChanged: async () => () => {},
     onUpgradesChanged: async () => () => {},
+    onUpgradesChecking: async () => () => {},
     openLog: async () => {},
   };
 }

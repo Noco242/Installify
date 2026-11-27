@@ -24,6 +24,10 @@ pub const SCOOP_BUCKETS: &str = "scoop-buckets";
 pub fn emit_jobs(app: &AppHandle) {
     let state = app.state::<AppState>();
     let jobs = state.queue.lock().unwrap().snapshot();
+    for event in state.watcher.lock().unwrap().update(&jobs) {
+        // Fehler heißt nur: gerade kein Client verbunden.
+        let _ = state.events.send(event);
+    }
     let _ = app.emit(JOBS_EVENT, jobs);
 }
 

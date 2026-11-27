@@ -1,0 +1,24 @@
+displayName: Installify
+description: Rückmeldungen von Installify – Installationen, Updates und Befehle
+events:
+    - name: commandAccepted
+      displayName: Befehl angenommen
+      description: Installify hat den Befehl aus dem Actions Ring erhalten
+    - name: jobSucceeded
+      displayName: Installation/Update fertig
+      description: Ein Auftrag in Installify war erfolgreich
+    - name: jobFailed
+      displayName: Installation/Update fehlgeschlagen
+      description: Ein Auftrag in Installify ist fehlgeschlagen
+    - name: allDone
+      displayName: Alle Aufträge erledigt
+      description: Mehrere Aufträge sind ohne Fehler abgearbeitet
+    - name: updatesFound
+      displayName: Updates gefunden
+      description: Installify hat neue Updates gefunden
+    - name: noUpdates
+      displayName: Keine Updates
+      description: Die Suche nach Updates hat nichts gefunden
+    - name: installifyUnavailable
+      displayName: Installify nicht erreichbar
+      description: Installify läuft nicht und ließ sich nicht starten

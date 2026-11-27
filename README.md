@@ -25,6 +25,7 @@ Ein moderner App-Store für Windows. Installify durchsucht **winget**, den **Mic
 | `crates/installify-core` | Rust-Kern ohne Tauri: Parser für winget/Chocolatey/Scoop, Warteschlange, Fortschritt, Startmenü-Suche. Läuft auch unter Linux und wird in der CI getestet. |
 | `src-tauri` | Tauri-App: Befehle für die Oberfläche, Hintergrund-Worker, Adminrechte, Benachrichtigungen |
 | `src` | React-Oberfläche (TypeScript). Ohne Tauri, also im Browser und in Tests, springt ein Mock-Backend ein (`src/lib/mock.ts`). |
+| `integrations/logi-options` | Plugin für Logi Options+: Installify-Aktionen im Actions Ring, Haptik auf der MX Master 4 |
 | `.gitea/workflows/ci.yml` | CI: Tests, Windows-Build (x64 + ARM64), Release bei Tags |
 
 Die winget-Ausgabe wird spaltenweise gelesen und hängt nicht an der Systemsprache. Die Testdaten in `crates/installify-core/tests/fixtures` sind echte Ausgaben eines deutschen Windows.
@@ -96,6 +97,10 @@ npm run tauri build
 1. Version in `package.json`, `src-tauri/tauri.conf.json` und `src-tauri/Cargo.toml` erhöhen.
 2. Neuerungen oben in `src/lib/changelog.ts` eintragen (Deutsch und Englisch). Nach dem Update zeigt Installify sie beim ersten Start in einem Fenster an.
 3. Tag `vX.Y.Z` pushen. Der neue Installer aktualisiert eine vorhandene Installation einfach.
+
+## Fernsteuerung
+
+Andere Programme können Installify über die Named Pipe `\\.\pipe\installify-<benutzer>` steuern (JSON-Zeilen, nur für den eigenen Benutzer). Methoden sind `ping`, `show`, `status`, `checkUpdates`, `installUpdates` und `subscribe` (Ereignisse wie „Auftrag fertig“). Pipe und Exe-Pfad stehen in `%LOCALAPPDATA%\de.noahbeck.installify\remote.json`. Dieselben Aktionen gehen auch per Schalter: `installify.exe --show`, `--check-updates` oder `--install-updates`. Das Protokoll steht in `crates/installify-core/src/remote.rs`. Genutzt wird es vom [Logi-Options+-Plugin](integrations/logi-options/README.md).
 
 ## Hinweis zu "install" im Dateinamen
 

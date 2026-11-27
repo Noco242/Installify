@@ -124,7 +124,7 @@ export function InstalledView() {
 export function UpdatesView() {
   const t = useStore((s) => s.t);
   const upgrades = useStore((s) => s.upgrades);
-  const loading = useStore((s) => s.loadingUpgrades);
+  const loading = useStore((s) => s.loadingUpgrades || s.checkingUpgrades);
   const load = useStore((s) => s.loadUpgrades);
   const enqueue = useStore((s) => s.enqueue);
 

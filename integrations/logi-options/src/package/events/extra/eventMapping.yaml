@@ -1,0 +1,27 @@
+# Welche Wellenform die MX Master 4 bei welchem Ereignis spielt.
+# Verfügbare Wellenformen: https://logitech.github.io/actions-sdk-docs/csharp/haptics/haptics-getting-started
+haptics:
+    # Kurzes, klares Klicken: Befehl ist angekommen.
+    commandAccepted:
+        DEFAULT: sharp_state_change
+
+    # Fortschritt: erfolgreich bzw. fehlgeschlagen.
+    jobSucceeded:
+        DEFAULT: completed
+    jobFailed:
+        DEFAULT: angry_alert
+
+    # Seltener Abschluss nach mehreren Updates.
+    allDone:
+        DEFAULT: firework
+
+    # Eingehende Nachricht: es gibt etwas zu tun.
+    updatesFound:
+        DEFAULT: happy_alert
+
+    # Dezent: nichts zu tun.
+    noUpdates:
+        DEFAULT: subtle_collision
+
+    installifyUnavailable:
+        DEFAULT: mad

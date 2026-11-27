@@ -67,6 +67,8 @@ interface State {
   loadingInstalled: boolean;
   upgrades: InstalledPackage[] | null;
   loadingUpgrades: boolean;
+  /** Installify sucht im Hintergrund nach Updates (Tray, Logi-Plugin …). */
+  checkingUpgrades: boolean;
 
   jobs: Job[];
   details: DetailsTarget | null;
@@ -120,6 +122,7 @@ export const useStore = create<State>((set, get) => ({
   loadingInstalled: false,
   upgrades: null,
   loadingUpgrades: false,
+  checkingUpgrades: false,
 
   jobs: [],
   details: null,
@@ -282,6 +285,7 @@ async function initialize() {
     set({ jobs: next });
   });
   await b.onUpgradesChanged((upgrades) => set({ upgrades }));
+  await b.onUpgradesChecking((checking) => set({ checkingUpgrades: checking }));
   await b.onProvidersChanged((providers) => {
     const current = get().env;
     if (current) set({ env: { ...current, providers } });

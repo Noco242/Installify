@@ -2,10 +2,11 @@ use crate::settings::Settings;
 use appcore::InstalledPackage;
 use appcore::providers::Providers;
 use appcore::queue::JobQueue;
+use appcore::remote::{Event, JobWatcher};
 use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::Mutex;
-use tokio::sync::{Notify, RwLock, oneshot};
+use tokio::sync::{Notify, RwLock, broadcast, oneshot};
 
 pub struct AppState {
     pub queue: Mutex<JobQueue>,
@@ -25,6 +26,10 @@ pub struct AppState {
     pub notified_updates: Mutex<HashSet<String>>,
     /// Sprache der Oberfläche, für Benachrichtigungen.
     pub ui_language: Mutex<String>,
+    /// Ereignisse für Fernsteuerungs-Clients (Logi-Plugin, MCP …).
+    pub events: broadcast::Sender<Event>,
+    /// Erkennt fertige Aufträge zwischen zwei Schnappschüssen der Warteschlange.
+    pub watcher: Mutex<JobWatcher>,
 }
 
 impl AppState {
@@ -42,6 +47,8 @@ impl AppState {
             upgrades: Mutex::new(Vec::new()),
             notified_updates: Mutex::new(HashSet::new()),
             ui_language: Mutex::new("de".into()),
+            events: broadcast::channel(64).0,
+            watcher: Mutex::new(JobWatcher::new()),
         }
     }
 

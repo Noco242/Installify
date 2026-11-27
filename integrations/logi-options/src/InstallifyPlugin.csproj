@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Aufbau wie im offiziellen Beispiel von Logitech (HapticsPlugin):
+    https://github.com/Logitech/actions-sdk/blob/master/HapticsPlugin/src/HapticsPlugin.csproj
+
+    "dotnet build" kopiert den Ordner package/ nach bin/<Konfiguration>/, legt die DLL in
+    bin/<Konfiguration>/bin/ ab und schreibt eine .link-Datei nach
+    %LOCALAPPDATA%\Logi\LogiPluginService\Plugins\. Der Logi Plugin Service lädt das Plugin
+    dann direkt aus dem Build-Ordner.
+  -->
+
+  <PropertyGroup>
+    <!-- Logi Plugin Service 6.4 und neuer läuft auf .NET 10. Für ältere Versionen net8.0
+         eintragen und minimumLoupedeckVersion in LoupedeckPackage.yaml senken. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Loupedeck.InstallifyPlugin</RootNamespace>
+    <AssemblyName>InstallifyPlugin</AssemblyName>
+
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+    <PluginApiDir>C:\Program Files\Logi\LogiPluginService\</PluginApiDir>
+    <PluginDir>$(LocalAppData)\Logi\LogiPluginService\Plugins\</PluginDir>
+
+    <BaseOutputPath>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\bin\'))</BaseOutputPath>
+    <OutputPath>$(BaseOutputPath)$(Configuration)\bin\</OutputPath>
+
+    <!-- Muss zu "name" in package/metadata/LoupedeckPackage.yaml passen. -->
+    <PluginShortName>Installify</PluginShortName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PluginApi.dll kommt mit Logi Options+ und wird nicht mitgeliefert. -->
+    <Reference Include="PluginApi">
+      <HintPath>$(PluginApiDir)PluginApi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CopyPackage" AfterTargets="PostBuildEvent">
+    <ItemGroup>
+      <PackageFiles Include="package\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PackageFiles)" DestinationFolder="$(OutputPath)..\%(RecursiveDir)" />
+    <Message Text="Paketdateien nach $(OutputPath)..\ kopiert" Importance="High" />
+  </Target>
+
+  <!-- Nur im Debug-Build: Plugin beim Logi Plugin Service anmelden und neu laden. -->
+  <Target Name="LinkPlugin" AfterTargets="CopyPackage" Condition="'$(Configuration)' == 'Debug'">
+    <Exec Command="echo $(BaseOutputPath)$(Configuration)\ &gt; &quot;$(PluginDir)$(ProjectName).link&quot;" />
+    <Message Text="Plugin-Link angelegt: $(PluginDir)$(ProjectName).link" Importance="High" />
+    <Exec Command="start loupedeck:plugin/$(PluginShortName)/reload" ContinueOnError="true" />
+  </Target>
+
+  <Target Name="PluginClean" AfterTargets="CoreClean">
+    <Delete Files="$(PluginDir)$(ProjectName).link" />
+    <RemoveDir Directories="$(OutputPath)..\" />
+  </Target>
+
+</Project>

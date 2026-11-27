@@ -1,0 +1,30 @@
+# Beschreibung des Plugins für den Logi Plugin Service.
+# Felder: https://logitech.github.io/actions-sdk-docs/csharp/tutorial/plugin-structure
+
+type: plugin4
+
+# Eindeutiger Name; darf sich nach einer Veröffentlichung nicht mehr ändern.
+name: Installify
+displayName: Installify
+description: Installify-Aktionen für Actions Ring und MX Master 4 – mit Haptik, wenn Installationen und Updates fertig sind.
+
+pluginFileName: InstallifyPlugin.dll
+version: 0.1.0
+author: Noah Beck
+copyright: Copyright © 2026 Noah Beck
+
+# DLL liegt im Unterordner bin/ (siehe OutputPath in InstallifyPlugin.csproj).
+pluginFolderWin: bin
+
+supportedDevices:
+    - LoupedeckCtFamily
+
+pluginCapabilities:
+    # Wellenformen für die MX Master 4: events/extra/eventMapping.yaml
+    - HasHapticMapping
+
+# Haptik gibt es ab Plugin API 6.2.1; mit .NET 10 gebaut ist 6.4 nötig.
+minimumLoupedeckVersion: 6.4
+
+license: MIT
+licenseUrl: https://opensource.org/licenses/MIT

@@ -12,6 +12,7 @@ pub mod model;
 pub mod progress;
 pub mod providers;
 pub mod queue;
+pub mod remote;
 pub mod scoop;
 pub mod table;
 pub mod text;

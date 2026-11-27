@@ -1,10 +1,12 @@
 mod background;
 mod commands;
 mod elevation;
+mod remote;
 mod settings;
 mod state;
 mod worker;
 
+use appcore::remote::Method;
 use settings::ElevationMode;
 use state::AppState;
 use tauri::{Manager, WindowEvent};
@@ -25,7 +27,10 @@ pub fn run() {
     let elevated = elevation::is_elevated();
     let args: Vec<String> = std::env::args().collect();
     let relaunched = args.iter().any(|a| a == elevation::ELEVATED_FLAG);
-    let background = args.iter().any(|a| a == background::BACKGROUND_FLAG);
+    // Aktion per Kommandozeile (z. B. vom Logi-Plugin, wenn Installify nicht lief).
+    let startup_action = Method::from_args(&args);
+    let background = args.iter().any(|a| a == background::BACKGROUND_FLAG)
+        || startup_action.is_some_and(|m| m != Method::Show);
     // Nach "Als Administrator neu starten": warten, bis die alte Instanz weg ist.
     if let Some(pid) = args
         .iter()
@@ -38,10 +43,19 @@ pub fn run() {
 
     tauri::Builder::default()
         // Zweiter Start (z. B. über das Startmenü, während Installify im Hintergrund
-        // läuft): kein zweites Installify, sondern das vorhandene Fenster zeigen.
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            background::show_main(app);
-        }))
+        // läuft): kein zweites Installify, sondern das vorhandene Fenster zeigen –
+        // oder die übergebene Aktion ausführen (`--install-updates` usw.).
+        .plugin(tauri_plugin_single_instance::init(
+            |app, args, _cwd| match Method::from_args(&args) {
+                Some(method) if method != Method::Show => {
+                    let app = app.clone();
+                    tauri::async_runtime::spawn(async move {
+                        let _ = remote::perform(&app, method).await;
+                    });
+                }
+                _ => background::show_main(app),
+            },
+        ))
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             Some(vec![background::BACKGROUND_FLAG]),
@@ -73,9 +87,19 @@ pub fn run() {
                 background::show_main(&handle);
             }
 
+            remote::write_discovery_file(&handle);
+            remote::start(handle.clone());
+
             let worker_handle = handle.clone();
             tauri::async_runtime::spawn(async move {
                 worker::redetect_providers(&worker_handle).await;
+                // Erst nach der Erkennung der Paketquellen, sonst findet sie nichts.
+                if let Some(method) = startup_action.filter(|m| *m != Method::Show) {
+                    let app = worker_handle.clone();
+                    tauri::async_runtime::spawn(async move {
+                        let _ = remote::perform(&app, method).await;
+                    });
+                }
                 worker::run(worker_handle).await;
             });
             tauri::async_runtime::spawn(background::check_loop(handle));

@@ -15,6 +15,8 @@ use tauri_plugin_notification::NotificationExt;
 /// Start ohne Fenster (Autostart mit Windows).
 pub const BACKGROUND_FLAG: &str = "--background";
 pub const UPGRADES_EVENT: &str = "upgrades-changed";
+/// Eine Hintergrund-Suche nach Updates beginnt (`true`) oder endet (`false`).
+pub const CHECKING_EVENT: &str = "upgrades-checking";
 const TRAY_ID: &str = "installify";
 /// Erste Prüfung kurz nach dem Start, damit die Anmeldung nicht ausgebremst wird.
 const FIRST_CHECK: Duration = Duration::from_secs(90);
@@ -77,7 +79,9 @@ pub fn build_tray(app: &AppHandle) -> tauri::Result<()> {
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id().as_ref() {
             "open" => show_main(app),
-            "updates" => install_all_updates(app),
+            "updates" => {
+                install_all_updates(app);
+            }
             "quit" => app.exit(0),
             _ => {}
         })
@@ -114,25 +118,34 @@ pub fn set_upgrades(app: &AppHandle, list: Vec<InstalledPackage>) {
         };
         let _ = tray.set_tooltip(Some(tip));
     }
+    let _ = app
+        .state::<AppState>()
+        .events
+        .send(appcore::remote::Event::UpdatesChanged { count });
     let _ = app.emit(UPGRADES_EVENT, list);
 }
 
-fn install_all_updates(app: &AppHandle) {
+/// Stellt alle bekannten Updates in die Warteschlange; liefert die Zahl der neuen
+/// Aufträge (schon wartende Pakete zählen nicht doppelt).
+pub fn install_all_updates(app: &AppHandle) -> usize {
     let state = app.state::<AppState>();
     let list = state.upgrades.lock().unwrap().clone();
-    {
+    let queued = {
         let mut q = state.queue.lock().unwrap();
-        for p in list {
-            q.enqueue(JobRequest {
-                package_id: p.id,
-                name: p.name,
-                source: p.source,
-                action: Action::Upgrade,
-            });
-        }
-    }
+        list.into_iter()
+            .filter_map(|p| {
+                q.enqueue(JobRequest {
+                    package_id: p.id,
+                    name: p.name,
+                    source: p.source,
+                    action: Action::Upgrade,
+                })
+            })
+            .count()
+    };
     state.wake.notify_one();
     worker::emit_jobs(app);
+    queued
 }
 
 /// Schlüssel eines Updates: Paket plus neue Version – so wird jede neue Version
@@ -149,7 +162,10 @@ fn update_key(p: &InstalledPackage) -> String {
 /// Sucht nach Updates; meldet neue per Benachrichtigung.
 pub async fn check_now(app: &AppHandle) {
     let state = app.state::<AppState>();
+    // Damit die Oberfläche auch Suchen aus Tray oder Fernsteuerung anzeigt.
+    let _ = app.emit(CHECKING_EVENT, true);
     let list = state.providers.read().await.installed(true).await;
+    let _ = app.emit(CHECKING_EVENT, false);
     let fresh: Vec<&InstalledPackage> = {
         let mut seen = state.notified_updates.lock().unwrap();
         list.iter().filter(|p| seen.insert(update_key(p))).collect()

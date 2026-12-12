@@ -39,6 +39,7 @@ Ohne Installation läuft die Datei `Installify_…_portable.exe`.
 | `src-tauri` | Tauri-App: Befehle für die Oberfläche, Hintergrund-Worker, Adminrechte, Benachrichtigungen |
 | `src` | React-Oberfläche (TypeScript). Ohne Tauri, also im Browser und in Tests, springt ein Mock-Backend ein (`src/lib/mock.ts`). |
 | `integrations/logi-options` | Plugin für Logi Options+: Installify-Aktionen im Actions Ring, Haptik auf der MX Master 4 |
+| `.github/workflows/ci.yml` | GitHub: Tests bei jedem Push und bei Pull Requests |
 | `.github/workflows/release.yml` | GitHub: baut bei Tags die Installer (x64 + ARM64) und legt das Release an |
 | `.gitea/workflows/ci.yml` | CI: Tests, Windows-Build (x64 + ARM64), Release bei Tags |
 

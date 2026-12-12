@@ -2,6 +2,19 @@
 
 Ein moderner App-Store für Windows. Installify durchsucht **winget**, den **Microsoft Store**, **Chocolatey** und **Scoop** gleichzeitig und installiert Apps mit einem Klick im Hintergrund, ohne Konsolenfenster.
 
+## Installieren
+
+1. Auf der [Release-Seite](https://github.com/Noco242/Installify/releases/latest) den Installer herunterladen:
+   - `Installify_…_x64-setup.exe` für die meisten PCs
+   - `Installify_…_arm64-setup.exe` für Windows auf ARM (z. B. Snapdragon)
+2. Datei starten und dem Assistenten folgen.
+
+Voraussetzung ist Windows 10 oder 11 mit **winget** („App-Installer“ aus dem Microsoft Store, meist schon vorhanden).
+
+Installify ist nicht digital signiert. Windows SmartScreen kann deshalb beim ersten Start warnen. Lade die Datei nur von der Release-Seite oben. Mit „Weitere Informationen“ → „Trotzdem ausführen“ geht es weiter.
+
+Ohne Installation läuft die Datei `Installify_…_portable.exe`.
+
 ## Funktionen
 
 - **Eine Suche über alle Quellen**: Gibt es dieselbe App in mehreren Quellen, erscheint sie als eine Karte. Auf der Karte oder in der Detailansicht wählst du, worüber installiert wird.
@@ -26,6 +39,7 @@ Ein moderner App-Store für Windows. Installify durchsucht **winget**, den **Mic
 | `src-tauri` | Tauri-App: Befehle für die Oberfläche, Hintergrund-Worker, Adminrechte, Benachrichtigungen |
 | `src` | React-Oberfläche (TypeScript). Ohne Tauri, also im Browser und in Tests, springt ein Mock-Backend ein (`src/lib/mock.ts`). |
 | `integrations/logi-options` | Plugin für Logi Options+: Installify-Aktionen im Actions Ring, Haptik auf der MX Master 4 |
+| `.github/workflows/release.yml` | GitHub: baut bei Tags die Installer (x64 + ARM64) und legt das Release an |
 | `.gitea/workflows/ci.yml` | CI: Tests, Windows-Build (x64 + ARM64), Release bei Tags |
 
 Die winget-Ausgabe wird spaltenweise gelesen und hängt nicht an der Systemsprache. Die Testdaten in `crates/installify-core/tests/fixtures` sind echte Ausgaben eines deutschen Windows.
